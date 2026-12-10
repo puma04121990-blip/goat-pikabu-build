@@ -1,0 +1,627 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Эволюция козла — развитие фермы</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;background:#292019;color:#fff4d8;font:700 14px system-ui,Arial,sans-serif;overscroll-behavior:none}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}button:disabled{opacity:.55;cursor:default}button:active:not(:disabled){filter:brightness(.91);transform:scale(.97)}button:focus-visible{outline:2px solid #fff9a6;outline-offset:2px}img{user-select:none;-webkit-user-drag:none}#app{max-width:760px;margin:auto;height:100dvh;min-height:480px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#4d6733 url('assets/meadow.webp') center top/auto 65% no-repeat;box-shadow:0 0 40px #0009}.top{height:clamp(48px,8vh,64px);flex:none;display:flex;align-items:center;gap:4px;padding:5px 7px;background:linear-gradient(#412919e8,#694526e8);border-bottom:3px ridge #bd8a4c;z-index:5}.resource{display:flex;align-items:center;justify-content:center;gap:4px;background:linear-gradient(#5e3922,#372418);border:2px ridge #d0a266;border-radius:12px;flex:1;min-width:0;height:34px;text-shadow:0 2px #21120c;font-size:clamp(11px,3.8vw,20px);font-variant-numeric:tabular-nums}.resource img{width:26px;height:26px;object-fit:contain}.gear{background:none;border:0;padding:0;width:36px;height:36px}.gear img{width:100%;height:100%;object-fit:contain}.view{display:none;flex:1;min-height:0;position:relative}.view.active{display:flex;flex-direction:column}.hero{position:relative;flex:1;min-height:175px;isolation:isolate;overflow:hidden;background: url('assets/meadow.webp') center/cover no-repeat}.hero:after,.arena:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 15px #47281455;pointer-events:none}.logo{position:absolute;width:37%;max-width:210px;left:1%;top:0;z-index:3;filter:drop-shadow(0 3px 2px #40230a77)}.hero .tag{position:absolute;top:5%;right:3%;font-size:10px;background:#412c1edb;border:1px solid #dcb168;border-radius:7px;padding:4px 7px;z-index:3}.hero .goat{position:absolute;width:auto;height:74%;max-width:61%;object-fit:contain;bottom:8%;left:50%;transform:translateX(-50%);transform-origin:50% 95%;z-index:2;cursor:pointer;animation:breathe 3s ease-in-out infinite;touch-action:manipulation;filter:drop-shadow(0 3px 2px #3b321966)}.hero .goat.tap{animation:tap .24s ease-out}.hero .goat:focus{outline:none}.hint{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:11px;background:#3d2c19c9;border-radius:15px;padding:4px 9px;pointer-events:none}.sidebuttons{position:absolute;top:36%;bottom:4%;display:flex;flex-direction:column;justify-content:space-between;z-index:4;gap:4px;width:17%;max-width:88px}.sidebuttons.left{left:2%}.sidebuttons.right{right:2%}.tile{background:none;border:0;padding:0;min-height:40px;position:relative;width:100%;flex:1;min-width:0}.tile img{width:100%;height:100%;max-height:70px;object-fit:contain;filter:drop-shadow(0 3px 2px #2b190a77)}.tile span{position:absolute;bottom:0;left:1%;right:1%;background:#f4d18e;color:#50290d;border:1px solid #9a5c2e;border-radius:5px;font-size:10px;line-height:1.05;padding:3px 1px;text-align:center}.ramlaunch{height:clamp(49px,9vh,75px);flex:none;background:url('assets/meadow.webp') center bottom/cover;border:0;position:relative;display:grid;place-items:center;padding:0;z-index:3}.ramlaunch img{height:112%;max-width:95%;object-fit:contain;position:absolute;bottom:0;filter:drop-shadow(0 3px 3px #2d1609aa)}.paper{background:linear-gradient(110deg,#f9e3ac,#e8ba72 48%,#ffe4ac);border:3px ridge #d6a35c;box-shadow:inset 0 0 10px #9f5d2255,0 2px 3px #45230f88;color:#492b16;border-radius:12px}.progress{margin:3px 7px 4px;display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:7px;padding:4px 7px;flex:none;min-height:49px}.progress img{width:42px;height:42px;border-radius:7px;border:1px solid #b17a39}.progtop{display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:4px}.bar{height:15px;background:#513a26;border:2px ridge #d6ad70;border-radius:20px;position:relative;overflow:hidden;box-shadow:inset 0 2px 3px #0007}.bar i{display:block;width:0;height:100%;background:linear-gradient(#c9f566,#77bd20 65%,#4c8f11);border-radius:12px;transition:width .2s}.bar b{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:white;text-shadow:0 1px 2px #000}.wood{background:#744a2c url('assets/wood_new.webp') center/auto 100% repeat-x;border:3px ridge #b9844c;border-radius:10px;box-shadow:0 2px 4px #341c0c88;color:#fff0d0;text-shadow:0 2px 2px #452716}.upgrades{flex:none;padding:3px 6px 5px;background:linear-gradient(#654027,#382216);border-top:4px ridge #b37a42;position:relative}.section-title{height:clamp(28px,4.7vh,39px);display:flex;justify-content:center;align-items:center;margin:-2px 0 2px}.section-title img{height:100%;width:auto;max-width:90%;object-fit:contain}.up{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 5px;margin:3px 0;height:clamp(39px,6.2vh,51px);border-radius:8px}.up img{width:34px;height:32px;object-fit:contain;border-radius:5px}.up strong{font-size:clamp(11px,3.2vw,15px);display:block;line-height:1.05}.up small{font-size:10px;font-weight:650;display:block;margin-top:3px;color:#68431e;white-space:nowrap}.price,.green{background:linear-gradient(#bcf24c,#60b622 48%,#317b12);border:3px ridge #bde66c;border-radius:12px;color:#fff7d6;box-shadow:0 2px 2px #5a3316,inset 0 1px 3px #f4ffaf8a;text-shadow:0 2px #29540e;padding:5px 9px;min-height:31px;display:flex;align-items:center;justify-content:center;gap:4px}.price img{width:19px;height:19px}.status{height:24px;flex:none;background:#482d1e;border-top:1px solid #b8894b;color:#ffe4a8;display:grid;place-items:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:0 5px}.nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#4c2b17;padding:3px 5px 5px;border-top:4px ridge #a97947;height:clamp(53px,8.5vh,70px)}.nav button{padding:0;min-width:0;border:1px solid #95633b;border-radius:9px;overflow:hidden;background:#9c7245;position:relative}.nav img{width:100%;height:100%;object-fit:fill;display:block}.nav button.selected{border:2px solid #ffdc65;box-shadow:0 0 8px #ffb82a;filter:brightness(1.09)}.nav button .label{position:absolute;bottom:0;left:0;right:0;font-size:11px;background:#8b5a2c;color:#fff2cf;text-shadow:0 1px #321c0b;padding:2px}.content{flex:1;min-height:0;overflow:auto;padding:8px;background:linear-gradient(#122b2955,#422712c9),url('assets/meadow.webp') center/cover}.heading{width:100%;height:clamp(60px,13vh,102px);display:flex;align-items:center;justify-content:center;position:relative}.heading img{height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 3px 3px #3b210f77)}.heading h2{margin:0;padding:10px 24px;font-size:26px}.route-map{width:100%;display:block;border-radius:9px;max-height:150px;object-fit:cover}.expintro{font-size:12px;text-align:center;margin:4px 0 7px}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}.route{padding:4px;display:flex;flex-direction:column;text-align:center;gap:5px}.route h3{font-size:clamp(11px,3.5vw,16px);margin:0;background:linear-gradient(#598a38,#345320);border-radius:6px;color:#fff3ce;padding:5px 0;text-shadow:0 1px #2c321a}.route:nth-child(2) h3{background:linear-gradient(#507cab,#2b456b)}.route:nth-child(3) h3{background:linear-gradient(#9460ae,#633e83)}.route .land{width:100%;height:clamp(35px,8vh,75px);object-fit:cover;border-radius:5px}.loot{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;font-size:11px}.loot img{width:17px;height:17px;object-fit:contain}.route .green{font-size:11px;padding:4px 0;margin-top:auto}.current{padding:8px;margin:8px 0;text-align:center}.current h3{margin:0 0 6px;font-size:15px}.current p{margin:6px 0;font-size:12px}.current .green{width:100%;margin-top:7px}.expnote{font-size:11px;color:#ffe9b8;text-align:center;margin:8px 0}.ramview{background:url('assets/meadow.webp') center/cover;overflow:hidden}.ramview .heading{flex:none}.raminfo{flex:none;padding:5px 10px;margin:0 8%;text-align:center;font-size:12px}.arena{position:relative;flex:1;min-height:120px;overflow:hidden}.arena .fighter{position:absolute;left:5%;bottom:10%;width:61%;height:85%;object-fit:contain;object-position:bottom;z-index:2;transform-origin:50% 90%;animation:ready 1.8s ease-in-out infinite}.arena .fighter.strike{animation:strike .65s cubic-bezier(.2,.7,.25,1) both}.arena .barrel{position:absolute;right:5%;bottom:12%;width:26%;max-height:68%;object-fit:contain;z-index:1;transition:transform .23s,opacity .2s;filter:drop-shadow(0 4px 2px #34200e66)}.arena .barrel.broken{transform:translate(24%,7%) rotate(25deg);opacity:0}.impact{position:absolute;right:17%;bottom:30%;width:90px;height:90px;background:radial-gradient(circle,#fff 0%,#ffe67b 26%,#ffb32a99 42%,transparent 72%);z-index:3;pointer-events:none;animation:flash .45s ease-out forwards}.chip{position:absolute;right:20%;bottom:32%;width:8px;height:16px;background:#ad6d31;border:1px solid #f6c477;z-index:4;animation:chips .55s ease-out forwards;pointer-events:none}.ramcontrols{flex:none;margin:4px 8px 8px;padding:7px 8px;text-align:center}.ramcontrols h3{font-size:14px;margin:0 0 8px}.meter{position:relative;height:23px;border:4px ridge #e4bb75;border-radius:16px;background:linear-gradient(90deg,#c83224 0 23%,#f6c03d 23% 40%,#5acb24 40% 60%,#f6c03d 60% 77%,#c83224 77%);box-shadow:inset 0 2px 4px #623c1c}.needle{position:absolute;height:24px;width:5px;top:-4px;left:0;background:white;box-shadow:0 0 6px #fff;border-radius:2px;transform:translateX(-50%)}.hitrow{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:4px;align-items:center;margin-top:6px}.hitrow .paper{font-size:11px;padding:5px 3px;text-shadow:none}.hitrow button{background:none;border:0;padding:0}.hitrow button img{width:100%;max-height:88px;object-fit:contain}.overlay{position:absolute;inset:0;background:#211509ac;z-index:12;display:none;align-items:center;justify-content:center;padding:14px}.overlay.open{display:flex}.modal{width:min(100%,440px);padding:13px;max-height:90%;overflow:auto;text-align:center}.modal h2{margin:0 0 10px;font-size:22px}.modal p{font-size:13px;line-height:1.45}.modal button{margin:5px auto;width:100%}.close{background:linear-gradient(#946231,#4b2b18);border:2px ridge #dcaf72;border-radius:9px;padding:8px;color:#fff0ce}.fly{position:absolute;z-index:20;width:23px;pointer-events:none;will-change:transform,opacity}.float{position:absolute;z-index:5;pointer-events:none;color:#fff6a4;text-shadow:0 2px 3px #442a14;font-size:22px;animation:float .6s forwards}.profile{display:flex;gap:12px;align-items:center;justify-content:center}.profile img{width:120px;max-height:170px;object-fit:contain}.statsline{font-size:11px;font-weight:800}.desktopnote{display:none}@keyframes breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.012,1.022)}}@keyframes tap{0%,100%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(.97,1.035)}65%{transform:translateX(-50%) scale(1.015,.99)}}@keyframes ready{50%{transform:translateX(-2%) rotate(-1deg)}}@keyframes strike{0%{transform:translateX(-3%) scale(.98)}32%{transform:translateX(26%) scale(1.04)}47%{transform:translateX(28%) scale(1.01)}100%{transform:translateX(0) scale(1)}}@keyframes flash{to{opacity:0;transform:scale(1.7)}}@keyframes chips{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(220deg)}}@keyframes float{to{opacity:0;transform:translateY(-28px)}}@media(min-width:800px){#app{max-width:1100px}.hero .goat{height:88%;max-width:46%}.hero .logo{width:23%}.sidebuttons{width:12%;max-width:100px}.upgrades{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}.section-title{grid-column:1/-1}.up{height:48px}.nav{max-height:68px}.nav img{object-fit:contain}.routes{gap:12px}.content{padding:12px max(12px,15%)}.arena .fighter{width:50%;left:18%}.arena .barrel{right:20%;width:20%}.hitrow{max-width:570px;margin:auto}.ramcontrols{margin-inline:20%}}@media(max-height:500px) and (orientation:landscape){#app{min-height:320px}.top{height:39px}.nav{height:42px}.hero{min-height:75px}.ramlaunch{height:40px}.progress{min-height:32px;margin:2px 7px}.progress img{height:26px;width:26px}.upgrades{display:grid;grid-template-columns:1fr 1fr;gap:0 5px}.section-title{grid-column:1/-1;height:24px}.up{height:32px;margin:1px 0}.up img{width:25px;height:25px}.price{min-height:26px;padding:1px 6px}.status{height:18px}.heading{height:48px}.ramcontrols{margin:2px 8px;padding:3px}.hitrow button img{max-height:54px}.arena{min-height:60px}.sidebuttons{top:5%;bottom:2%;flex-direction:row;width:25%;max-width:170px}.hero .logo{width:15%}.hero .goat{height:90%}}
+
+/* v0.6: one scene, stable canvas and independently interactive objects */
+html,body{height:100%;overflow:hidden}#app{width:min(100%,calc(100dvh * 1.48));max-width:1320px;height:100dvh;min-height:0;background:#49301d;container-type:size}.top{height:clamp(38px,6.1cqh,60px)}.resource{font-size:clamp(13px,3cqh,21px);height:clamp(29px,4.7cqh,40px);padding:0}.hero{background-position:center 56%;min-height:0;flex:1}.hero .logo{width:25%;max-width:190px;top:3%;left:2%}.hero .tag{font-size:10px;top:3%;right:2%}.hero .goat{height:68%;max-width:48%;bottom:18%;left:50%}.hint{bottom:15%;font-size:clamp(10px,1.8cqh,14px)}.sidebuttons{top:39%;bottom:18%;width:17%;max-width:110px;gap:6px;flex-direction:column}.sidebuttons.right{top:28%}.tile{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;border:2px solid #d5a160;border-radius:12px;background:linear-gradient(#946130,#482b1b);box-shadow:0 3px 4px #2b190a77;padding:2px;max-height:88px}.tile img{width:75%;height:65%;min-height:0;object-fit:contain;filter:drop-shadow(0 1px 2px #1f120a)}.tile span{position:static;background:#f2d394;color:#50290d;width:100%;padding:2px 0;font-size:clamp(9px,1.6cqh,12px);border:0;line-height:1.04}.tile span b{display:block;font-variant-numeric:tabular-nums}.taskbadge{position:absolute;top:-7px;right:-5px;background:#ca2822;border:2px solid #ffe4a0;border-radius:30px;color:white;min-width:24px;height:24px;padding:2px;font-size:13px;z-index:5;box-shadow:0 2px 4px #251208}.taskbadge[hidden]{display:none}.ramlaunch{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);width:clamp(130px,35%,280px);height:15%;background:none;display:block;padding:0;z-index:4}.ramlaunch img{position:static;display:block;width:100%;height:100%;max-width:none;object-fit:contain;pointer-events:none}.ramlaunch:active:not(:disabled){transform:translateX(-50%) scale(.96)}.ramlaunch:disabled{opacity:.55}.livepanel{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px 7px;background:#4d2e1b;flex:none}.livestat{min-width:0;display:flex;align-items:center;gap:5px;border:1px solid #d0a063;border-radius:7px;background:linear-gradient(#745032,#452d1d);color:#fff3d4;text-align:left;padding:3px 6px;font-size:clamp(10px,1.9cqh,13px);line-height:1.1}.livestat img{width:25px;height:25px;object-fit:contain}.livestat small{display:block;color:#f8d48d;font-size:clamp(9px,1.5cqh,11px);font-variant-numeric:tabular-nums;margin-top:2px}.livestat b{display:block}.progress{margin:2px 7px;min-height:0;padding:3px 6px}.progress img{width:34px;height:34px}.progress{grid-template-columns:34px 1fr}.upgrades{padding:3px 7px 5px}.section-title{height:clamp(23px,4cqh,35px)}.up{height:clamp(36px,5.8cqh,49px);margin:2px 0}.up strong{font-size:clamp(11px,1.9cqh,15px)}.nav{height:clamp(42px,7cqh,64px)}.nav button{background:linear-gradient(#8b5a35,#4c2b19)}.nav img{object-fit:contain}.status{height:clamp(18px,2.7cqh,25px)}.arena .fighter{width:49%;left:15%;height:88%;bottom:6%;object-position:center bottom}.arena .barrel{width:22%;right:17%;height:65%;max-height:none;bottom:6%}.ramcontrols{margin:4px max(8px,12%) 8px}.ramview .heading{height:clamp(50px,11cqh,90px)}.raminfo{margin:0 7%;font-size:clamp(11px,1.8cqh,14px)}#ramregen{display:block;font-size:10px;margin-top:3px}.hitrow{max-width:550px;margin:6px auto 0}.modal{border:6px ridge #ac743b;box-shadow:0 0 0 2px #eac578,0 12px 40px #0009,inset 0 0 25px #a6652866;padding:13px;background:radial-gradient(ellipse at 50% 30%,#fff0c4,#e9c07e 75%,#c88a44);position:relative}.modal h2{color:#fff0c8;background:#6c3e21 url('assets/wood_new.webp') center/auto 100%;border:2px ridge #c69655;border-radius:9px;padding:9px 5px;text-shadow:0 2px #34200d;font-size:21px}.questintro{font-size:12px;margin:7px 0 12px;color:#68441f}.questrow{display:grid;grid-template-columns:42px minmax(0,1fr) 83px;gap:8px;align-items:center;text-align:left;border:2px solid #b98a4a;background:#ffe5af;border-radius:9px;padding:8px 6px;margin:6px 0;box-shadow:0 2px 3px #8e5b2a44}.questrow img{width:40px;height:40px;object-fit:contain}.questrow strong{display:block;font-size:13px}.questrow small{display:block;font-size:10px;margin:4px 0}.questrow .bar{height:8px}.questrow .green{font-size:11px;padding:3px;min-height:30px}.rewardhero{padding:15px 0;background:radial-gradient(ellipse,#fff5c3,#f9c96b66 44%,transparent 73%)}.rewardhero img{display:block;width:80px;margin:auto;filter:drop-shadow(0 0 14px #fbc729);animation:rewardpop .5s both}.rewardhero strong{display:block;font-size:37px;color:#7a4918}.confetti{position:absolute;left:50%;top:42%;width:7px;height:12px;border-radius:2px;pointer-events:none;animation:confetti 1.1s ease-out forwards}@keyframes confetti{to{transform:translate(var(--dx),var(--dy)) rotate(280deg);opacity:0}}@keyframes rewardpop{0%{transform:scale(.3)}65%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (orientation:portrait){#app{width:100%;max-width:680px}.hero .logo{width:32%;max-width:140px}.hero .goat{height:68%;max-width:60%;bottom:18%}.sidebuttons{width:19%;top:38%;bottom:20%}.sidebuttons.right{top:34%}.ramlaunch{height:14%;width:49%}.hero .tag{font-size:9px}.hero{background-position:49% 56%}.upgrades{display:block}.nav img{object-fit:contain}.arena .fighter{width:59%;left:4%}.arena .barrel{right:7%;width:28%;height:53%}.ramcontrols{margin-inline:8px}.tile span{font-size:10px}.tile img{height:60%}}
+@media (orientation:landscape) and (min-aspect-ratio: 8/5) and (min-width:700px){#app{width:100%;max-width:1100px}.top{height:38px}.nav{height:42px}.status{height:18px}#home.active{display:grid;grid-template-columns:58% 42%;grid-template-rows:auto auto 1fr}.hero{grid-row:1/4;grid-column:1;min-height:0}.livepanel{grid-row:1;grid-column:2;padding:3px;gap:3px}.progress{grid-row:2;grid-column:2;margin:2px 3px}.upgrades{grid-row:3;grid-column:2;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:2px 4px}.up{flex:none;height:33px;margin:1px 0;grid-template-columns:26px minmax(0,1fr) auto;gap:3px}.up img{width:24px;height:24px}.price img{width:15px;height:15px}.up strong{font-size:11px}.up small{font-size:9px}.section-title{height:24px;flex:none}.hero .logo{width:23%}.hero .goat{height:69%;max-width:55%}.sidebuttons{width:17%;max-width:75px;top:36%;bottom:16%;flex-direction:column}.sidebuttons.right{top:27%}.tile span{font-size:9px}.ramlaunch{width:40%}.livestat{padding:3px;font-size:10px}.livestat small{font-size:9px}.livestat img{width:18px;height:18px}.ramview.active{display:grid;grid-template-columns:52% 48%;grid-template-rows:48px 30px 1fr}.ramview .heading{grid-column:1/-1;height:48px}.raminfo{grid-column:1/-1;margin:0 5px;padding:3px}.arena{grid-column:1;grid-row:3;min-height:0}.ramcontrols{grid-column:2;grid-row:3;margin:3px;align-self:center}.hitrow button img{max-height:60px}.modal{max-height:95%}.modal h2{font-size:17px}}
+
+/* v0.8 — intrinsic card sizing, consistent aspect-based layouts and clean barrel */
+.up{height:auto;min-height:44px;grid-template-columns:34px minmax(0,1fr) max-content;gap:6px;padding:4px 6px;align-items:center;overflow:visible}
+.up>img{width:32px;height:32px;align-self:center;display:block}.up>div{min-width:0;align-self:center}.up strong{line-height:1.16;overflow-wrap:anywhere}.up small{white-space:normal;line-height:1.2;margin:2px 0 0;overflow-wrap:anywhere}.up .price{min-width:65px;min-height:32px;height:auto;margin:0;padding:3px 7px;line-height:1.12;align-self:center;box-shadow:0 1px 1px #5a3316,inset 0 1px 3px #f4ffaf8a}.up .price img{width:18px;height:18px;flex:none}.up .price b{font-variant-numeric:tabular-nums;white-space:nowrap}.upgrades{gap:4px 8px;min-width:0}.hero .logo{max-width:min(190px,32%)}.arena .barrel{object-position:center bottom;filter:drop-shadow(0 5px 3px #39230c88);height:60%;width:23%}.arena .fighter{object-position:center bottom}.route-mode{display:block;text-align:center;font-size:12px;line-height:1.3;padding:5px 7px;margin:0 0 6px;border-radius:6px;background:#d7b173;color:#4f2e12}.route-mode.test{background:#ffdfa1;border:1px solid #af6b28;color:#6d3512}.wood{background:linear-gradient(112deg,#754524,#9a5c32 48%,#754524);}.expnote{line-height:1.4}
+@media (orientation:landscape) and (min-aspect-ratio:8/5) and (min-width:700px){
+ #app{width:min(100%,calc(100dvh * 1.78));max-width:1600px}.top{height:clamp(38px,6.1cqh,60px)}.nav{height:clamp(42px,7cqh,64px)}.status{height:clamp(18px,2.7cqh,25px)}
+ #home.active{grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-rows:auto auto minmax(0,1fr)}.upgrades{padding:5px 7px 8px;gap:5px;overflow:auto;align-items:stretch}.section-title{height:clamp(24px,4cqh,38px)}.up{min-height:clamp(43px,8cqh,68px);padding:4px 6px;margin:0;grid-template-columns:clamp(25px,4cqh,38px) minmax(0,1fr) max-content;gap:7px}.up>img{width:100%;height:auto;aspect-ratio:1}.up strong{font-size:clamp(12px,2.2cqh,18px)}.up small{font-size:clamp(10px,1.65cqh,13px)}.up .price{font-size:clamp(12px,2.1cqh,17px);min-height:clamp(30px,5.6cqh,43px);min-width:clamp(62px,10cqh,100px)}.up .price img{width:clamp(16px,2.7cqh,24px);height:auto;aspect-ratio:1}.sidebuttons{max-width:110px}.hero .logo{width:26%}.livestat{font-size:clamp(10px,1.9cqh,14px)}.livestat small{font-size:clamp(9px,1.6cqh,12px)}.livestat img{width:clamp(18px,3.8cqh,28px);height:auto}.ramview.active{grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-rows:clamp(48px,11cqh,90px) auto minmax(0,1fr)}.ramview .heading{height:100%}.ramcontrols{margin:8px;align-self:center}.arena .fighter{left:6%;width:62%;height:80%}.arena .barrel{right:7%;width:28%;height:59%}.hitrow button img{max-height:clamp(60px,12cqh,100px)}
+}
+@media (orientation:landscape) and (max-height:460px){.upgrades{padding:2px 4px;gap:2px}.up{min-height:36px;padding:2px 4px;gap:4px;grid-template-columns:24px minmax(0,1fr) max-content}.up>img{width:23px;height:23px}.up strong{font-size:11px}.up small{font-size:9px;margin-top:1px}.up .price{min-height:27px;min-width:54px;padding:1px 5px;font-size:11px}.up .price img{width:15px;height:15px}.section-title{height:24px}.sidebuttons{max-width:75px}.ramcontrols{margin:3px}.hitrow button img{max-height:60px}}
+@media (orientation:portrait){.up{min-height:40px;padding:3px 5px;gap:5px;grid-template-columns:30px minmax(0,1fr) max-content}.up>img{width:29px;height:29px}.up .price{min-height:30px;padding:2px 6px}.up strong{font-size:clamp(11px,3.1vw,15px)}.up small{font-size:10px}.arena .barrel{right:7%;width:29%;height:53%}}
+@media (orientation:portrait) and (max-height:680px){.up{min-height:34px;padding:2px 4px;grid-template-columns:25px minmax(0,1fr) max-content}.up>img{width:24px;height:24px}.up .price{min-height:26px;padding:1px 5px}.up small{font-size:9px}.section-title{height:23px}}
+
+.ramview{background:linear-gradient(#704324,#382318)}.arena{background:url('assets/meadow.webp') center bottom/cover no-repeat}.arena .fighter,.arena .barrel{bottom:4%}.ramview .heading{background:linear-gradient(#8d542c,#5e361e)}
+@media (orientation:landscape) and (min-height:500px){.ramview.active{display:flex;flex-direction:column}.ramview .heading{height:clamp(50px,11cqh,90px)}.raminfo{margin:0 7%}.arena{min-height:120px}.arena .fighter{left:15%;width:48%;height:88%}.arena .barrel{right:17%;width:23%;height:69%}.ramcontrols{margin:4px max(8px,12%) 8px;align-self:stretch}.hitrow{max-width:550px}.hitrow button img{max-height:88px}}
+
+.collectionhead{padding:10px;text-align:center;margin:0 auto 10px;max-width:760px}.collectionhead strong{font-size:clamp(15px,3vw,21px);display:block}.collectionhead small{display:block;margin-top:4px}.collectiongrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;max-width:820px;margin:auto}.formcard{padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}.formcard .portrait{width:100%;height:clamp(110px,22vh,210px);object-fit:contain;filter:drop-shadow(0 3px 3px #44290a55)}.formcard.locked{background:linear-gradient(130deg,#d9bc8a,#a98a5e)}.formcard h3{margin:0;font-size:clamp(12px,3vw,18px)}.formcard small{font-size:11px;line-height:1.3}.formcard .green{width:100%;margin-top:auto;min-height:36px;font-size:12px;padding:4px}.formcard .green:disabled{opacity:.7}.formcard.activeform{outline:2px solid #ffdc65;box-shadow:0 0 12px #f6ba44}.evoflash{animation:evoflash 1.15s ease-out!important}@keyframes evoflash{0%{filter:var(--character-tone) drop-shadow(0 0 0 #ffc839);opacity:.2;transform:translateX(-50%) scale(.82)}45%{filter:brightness(1.7) drop-shadow(0 0 24px #ffce58);opacity:1;transform:translateX(-50%) scale(1.05)}100%{filter:var(--character-tone) var(--character-shadow);opacity:1;transform:translateX(-50%) scale(1)}}#rank[role=button]{cursor:pointer}.evoavailable{color:#527d12} .formcard .lockedlabel{font-size:11px;font-weight:800;color:#593917}.collectiongrid .green{white-space:normal}
+
+/* Development: same art, responsive permanent upgrades and legible currency labels */
+.development{max-width:820px;margin:10px auto;display:grid;gap:8px}.devcard{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(78px,auto);align-items:center;gap:8px;padding:10px}.devcard>img{width:48px;height:48px;object-fit:contain}.devcard h3{margin:0 0 3px;font-size:15px;line-height:1.2}.devcard small{display:block;font-size:11px;line-height:1.35}.devcard .green{margin:0;min-height:37px;padding:6px 9px;white-space:normal}.devcard .green img,.train img{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:3px}.formcard .train{width:100%;margin-top:0;min-height:34px;background:linear-gradient(#8d6238,#523019);border:1px solid #d9af66;border-radius:8px;color:#fff4d8;font-size:11px;padding:4px;box-shadow:0 2px 2px #4c291655}.formcard .herdlabel{color:#527d12;font-weight:800}.formcard .green{margin-top:auto}.development .devhead{margin:0;text-align:center;padding:8px;font-size:18px;border-radius:10px}.collectionhead .herdstats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.herdstats span{background:#654322;color:#fff4d8;border:1px solid #cfa15a;border-radius:8px;padding:6px}.herdstats b{display:block;font-size:18px;color:#d9ec9c}.current .snapshot{margin:4px 0;font-size:12px}.route .loot{flex-wrap:wrap;justify-content:center;line-height:1.4}.route .loot img{flex:none}.reward-summary{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0;font-size:18px}.reward-summary span{display:flex;align-items:center;gap:4px}.reward-summary img{width:28px;height:28px;object-fit:contain}.devcard .green:disabled{opacity:.7}.formcard .train:disabled{opacity:.65}.formcard .portrait{flex-shrink:0}.formcard small{min-height:2.6em}.resource b{min-width:0;overflow:hidden;text-overflow:ellipsis}.current .green{min-height:35px}
+#herd .heading{height:clamp(48px,8vh,64px)}#herd .heading h2{padding:7px 26px}.current .snapshot img{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin:0 3px 0 8px}.current .snapshot span{display:inline-flex;align-items:center;gap:3px}.current .snapshot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}.route .loot span{display:inline-flex;align-items:center;gap:2px}.route .loot img{width:18px;height:18px;object-fit:contain}.formcard .train img{width:16px;height:16px}#herd .development{gap:5px;margin:6px auto 8px}#herd .devhead{padding:5px}#herd .devcard{padding:6px 9px}#herd .collectionhead{padding:7px;margin-bottom:6px}.herdstats{margin-top:5px!important}.herdstats span{padding:4px}.herdstats b{font-size:16px}
+@media (orientation:landscape) and (min-width:1000px){#herd .collectionhead,#herd .development,#herd .collectiongrid{max-width:1080px}#herd .development{grid-template-columns:1fr 1fr}#herd .devhead{grid-column:1/-1}#herd .formcard .portrait{height:clamp(100px,18vh,160px)}#herd .collectiongrid{grid-template-columns:repeat(6,minmax(0,1fr))}#exp .heading{height:clamp(48px,9vh,76px)}#exp .route-map{max-height:110px}#exp .route .land{max-height:70px}#exp .current{margin-top:4px}#exp .development{margin-top:5px}}
+@media(max-width:400px){.devcard{grid-template-columns:38px minmax(0,1fr) minmax(70px,auto);padding:7px;gap:5px}.devcard>img{width:36px;height:36px}.devcard h3{font-size:13px}.devcard .green{font-size:11px;padding:4px}.collectiongrid{gap:7px}.formcard{padding:7px}.formcard .portrait{height:110px}.herdstats b{font-size:16px}}
+
+.resource b{font-size:clamp(11px,3.8vw,20px)}@media(max-width:420px){.resource b{font-size:clamp(11px,3.5vw,16px)}.resource img{width:22px;height:22px}}.farm-open{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:4px 8px;flex:none;font-size:13px;margin:3px 0 0}.farm-open img{height:22px;width:22px;object-fit:contain}.farmarrow{margin-left:auto;font-size:20px;line-height:1}.farm-open #farmready{color:#d5ff78}.farm-modal .devcard{grid-template-columns:38px minmax(0,1fr) minmax(70px,auto);text-align:left;padding:7px;gap:6px;margin:6px 0}.farm-modal .devcard>img{width:36px;height:36px}.farm-modal .devcard h3{font-size:14px}.farm-modal .devcard small{font-size:11px}.farm-modal .devcard .green{font-size:12px;padding:4px}.farm-modal .farmstats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}.farmstats div{padding:7px;background:#694522;color:#fff4d8;border:1px solid #b78a4a;border-radius:8px;font-size:11px}.farmstats b{display:block;color:#dbf3a5;font-size:17px}.farm-modal p{font-size:12px;line-height:1.4}.offline-amount{font-size:30px;color:#527d12;display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}.offline-amount img{width:45px;height:45px;object-fit:contain}.offline-details{font-size:12px;line-height:1.5}.farm-modal .devcard .green:disabled{opacity:.68}.farm-modal .devcard .green img{width:18px;height:18px}.farm-modal .devcard .green{white-space:nowrap} @media(orientation:portrait) and (max-height:680px){.farm-open{min-height:28px;font-size:11px;padding:2px}.farm-open img{height:17px;width:17px}} @media(orientation:landscape) and (max-height:460px){.farm-open{min-height:26px;font-size:11px;padding:2px}.farm-open img{width:17px;height:17px}} 
+
+.hero button.tag{color:#fff3ce;cursor:pointer;font-family:inherit;line-height:1.15;white-space:nowrap;max-width:38%;overflow:hidden;text-overflow:ellipsis}
+.hero button.tag:focus-visible,.camp-link:focus-visible{outline:2px solid #ffdc65;outline-offset:2px}
+.camp-link{display:block;width:100%;margin:5px 0;padding:7px 10px;font-size:12px;color:#fff0c8;cursor:pointer}
+.camp-modal{width:min(100%,520px)}
+.camp-list{display:grid;gap:8px;text-align:left}
+.camp-card{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:4px 8px;padding:7px;align-items:center;min-width:0}
+.camp-card.camp-active{outline:2px solid #b68b34}
+.camp-art{grid-row:1/3;width:100%;height:auto;max-height:100px;object-fit:contain;display:block;border-radius:6px}
+.camp-detail{min-width:0}
+.camp-detail h3{margin:0 0 3px;font-size:14px;line-height:1.2}
+.camp-detail small{display:block;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.camp-detail .camp-requirement{font-weight:bold;color:#527d12;margin-top:3px}
+.camp-modal .camp-card button{grid-column:2;margin:0;min-height:32px;font-size:12px}
+.camp-card button img{width:18px;height:18px;vertical-align:middle}
+@media (min-width:720px){.camp-modal{width:min(100%,760px)}.camp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The original home meadow remains intact. Full-size illustrated camps use
+   cover (no stretching) with the foreground anchored for the goat sprite. */
+#hero[data-camp="1"]{background-image:url('assets/camp_valley.webp');background-size:cover;background-position:center bottom}
+#hero[data-camp="2"]{background-image:url('assets/camp_waterfall.webp');background-size:cover;background-position:center bottom}
+#hero[data-camp="3"]{background-image:url('assets/camp_pass.webp');background-size:cover;background-position:center bottom}
+
+/* Mobile playtest polish: original artwork stays intact. */
+html{color-scheme:only light}
+.hero:after{box-shadow:inset 0 0 7px #47281418}
+.hero:before{content:'';position:absolute;inset:0;background:inherit;filter:brightness(1.075) contrast(1.035);z-index:-1;pointer-events:none}
+/* Use original WebP artwork, consistent tone and aspect ratios. */
+#app{--character-tone:brightness(1.10) contrast(1.025);--character-shadow:drop-shadow(0 2px 1px #3b321933)}
+.hero .goat,.arena .fighter,.formcard:not(.locked) .portrait,.progress>img,.profile img{filter:var(--character-tone) var(--character-shadow);image-rendering:auto}
+.hero{background-size:cover;background-repeat:no-repeat}
+.arena:after{box-shadow:inset 0 0 7px #47281418}
+@keyframes breathe{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-1px)}}
+.hero .goat.evoflash{animation:evoflash 1.15s ease-out!important}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:28px}
+.section-title>img{max-width:48%;min-width:0;object-fit:contain}
+.section-title .farm-open{width:auto;min-width:0;margin:0;padding:2px 6px;min-height:28px;gap:4px;font-size:clamp(10px,1.9cqh,13px)}
+.section-title .farm-open img{width:18px;height:18px;flex:none}
+.section-title .farmarrow{font-size:15px}
+.income-summary{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:3px;color:#4c331a;font-size:clamp(10px,1.8cqh,13px);line-height:1.15}
+.income-summary span{min-width:0;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.income-summary b{color:#326410;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ramlaunch[data-blocked="true"] img{opacity:.76}
+.ram-state{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:100%;font-size:clamp(9px,1.6cqh,12px);padding:2px 6px;background:#56391f;color:#fff4d8;border:1px solid #d6a461;border-radius:6px;pointer-events:none}
+.ram-state[hidden]{display:none}
+.ram-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:5px;margin:8px 0}
+.ram-choice .green{margin:0;min-height:34px;font-size:12px;padding:5px}
+@media (max-height:460px){.section-title .farm-open{min-height:25px;font-size:10px}.section-title .farm-open img{width:14px;height:14px}.income-summary{font-size:10px}}
+/* Keep interaction feedback, but avoid continuous motion for accessibility. */
+@media(prefers-reduced-motion:reduce){
+  .hero .goat,.arena .fighter{animation:none}
+  .hero .goat.tap{animation:tap .001s linear}
+  .hero .goat.evoflash{animation:evoflash .001s linear!important}
+  .arena .fighter.strike{animation:strike .65s linear both}
+}
+/* Keep long prices within their existing rows. The button exposes the full value. */
+.up .price,.up .price b,.resource b{min-width:0}
+.up .price b,.resource b,.up small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up .price img,.resource img{flex:none}
+.modal h2:focus{outline:none}
+/* Pikabu: retain the original sprite art; do not shrink controls to fit a small frame. */
+#next-evo{font-size:clamp(10px,1.8cqh,13px);white-space:nowrap;color:#66451c}
+#explive[data-ready="true"]{border-color:#f5dc82;background:linear-gradient(#80652d,#59401c)}
+.trail-box{padding:10px 12px;border:1px solid #bf8d51;border-radius:8px;background:#ffeac0;color:#522f13;text-align:left}.trail-box p{margin:8px 0 0}.trail-prize{color:#426322;font-weight:800}
+.aimtarget{position:absolute;inset:0 auto 0 40%;width:20%;border:2px solid #fff4ad;border-radius:4px;box-shadow:0 0 0 1px #68471794;pointer-events:none}
+.ram-currency{height:15px;width:15px;vertical-align:middle;margin-left:4px;object-fit:contain}
+.up .price:not(:disabled):focus-visible,.livestat:focus-visible,.route button:focus-visible{outline:2px solid #ffce63;outline-offset:2px}
+.progtop #rank{min-width:0;white-space:normal;line-height:1.15}
+#explive,#energylive{min-height:36px}
+@media (max-width:699px) and (max-height:730px){
+ #home.active{overflow:auto;overscroll-behavior:contain}
+ #hero{min-height:270px;flex:0 0 max(270px,49cqh)}
+ .sidebuttons{top:37%;bottom:16%}.sidebuttons.right{top:31%}.tile{min-height:44px}
+ #ramlaunch{height:46px;bottom:1.5%}
+ .hint{bottom:20%}
+ .upgrades{flex:none}.progress{flex:none}
+ .ramview.active{overflow:auto;overscroll-behavior:contain}
+ .ramview .arena{min-height:145px;flex:none}
+ #hit{min-height:44px}
+}
+@media (max-width:359px){.hero .tag{font-size:9px}.tile{border-radius:8px}.tile span{font-size:9px}.goat+span.hint{font-size:10px}}
+#ramlaunch{min-height:44px}.hero .hint{bottom:max(16%,51px)}.trail-wide{display:none}.trail-wide[hidden]{display:none}
+@media(min-width:1000px) and (min-height:685px) and (orientation:landscape){
+ .trail-wide:not([hidden]){display:grid;grid-template-columns:52px minmax(0,1fr) max-content;gap:12px;align-items:center;margin-top:8px;padding:12px;background:linear-gradient(115deg,#ffe9ac,#e9bd73)}
+ .trail-wide img{width:48px;height:48px;object-fit:contain}.trail-wide h2{margin:3px 0;font-size:17px}.trail-wide small{font-size:9px;letter-spacing:.08em;color:#79522c}.trail-wide p{margin:3px 0;line-height:1.35;font-size:12px}.trail-wide .green{margin:0;padding:7px;min-height:40px}
+}
+</style></head><body><main id="app"><header class="top"><button class="resource" data-currency="cab"><img src="assets/cabbage.webp" alt="Капуста"><b id="cab">0</b></button><button class="resource" data-currency="coin"><img src="assets/coin.webp" alt="Монеты"><b id="coin">0</b></button><button class="resource" data-currency="gem"><img src="assets/gem.webp" alt="Кристаллы"><b id="gem">0</b></button><button class="gear" id="settings" aria-label="Настройки"><img src="assets/gear.webp" alt=""></button></header>
+<section class="view active" id="home"><div class="hero" id="hero"><img class="logo" src="assets/logo.webp" alt="Эволюция козла"><button class="tag" id="campopen" aria-label="Выбрать локацию" type="button">Горный луг ›</button><div class="sidebuttons left"><button class="tile" id="gift"><img src="assets/gift_clean.webp" alt=""><span>Подарок <b id="giftlabel">05:00</b></span></button><button class="tile" id="quests"><img src="assets/task_clean.webp" alt=""><span>Задания</span><b class="taskbadge" id="taskbadge" hidden>0</b></button></div><div class="sidebuttons right"><button class="tile" data-nav="exp"><img src="assets/exp_clean.webp" alt=""><span>Экспедиции</span></button><button class="tile" data-nav="album"><img src="assets/album_clean.webp" alt=""><span>Коллекция</span></button></div><img class="goat" id="goat" role="button" tabindex="0" src="assets/goat0.webp" alt="Козёл: собрать капусту"><span class="hint">Собрать капусту</span><button id="ramlaunch" class="ramlaunch" aria-label="Боднуть"><img src="assets/ram_main.webp" alt="Боднуть!"><span class="ram-state" id="ramstate" hidden></span></button></div><div class="livepanel"><div id="energylive" class="livestat"></div><button id="explive" class="livestat" type="button" aria-label="Тропа горца"></button></div><div class="progress paper"><img src="assets/evo_icon.webp" alt=""><div><div class="progtop"><b id="rank" role="button" tabindex="0" title="Открыть альбом и эволюции">Упрямый козёл · Ур. 1</b><span id="next-evo"></span></div><div class="bar"><i id="xpbar"></i><b id="xptext">0 / 100</b></div><div class="income-summary" aria-label="Текущий доход капусты"><span>За нажатие <b id="tapstat">1,1</b></span><span>В секунду <b id="passivestat">0</b></span></div></div></div><div class="upgrades"><div class="section-title"><img src="assets/up_header.webp" alt="Улучшения"><button class="farm-open wood" id="farmopen"><img src="assets/passive_icon.webp" alt="">Развитие фермы<span id="farmready"></span><span class="farmarrow">›</span></button></div><div id="up0" class="up paper"><img src="assets/click_icon.webp" alt=""><div><strong>Сила сбора</strong><small id="u0"></small></div><button class="price" data-up="0"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/ram_icon.webp" alt=""><div><strong>Сила бодания</strong><small id="u1"></small></div><button class="price" data-up="1"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/energy_icon.webp" alt=""><div><strong>Запас энергии</strong><small id="u2"></small></div><button class="price" data-up="2"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/passive_icon.webp" alt=""><div><strong>Пассивный доход</strong><small id="u3"></small></div><button class="price" data-up="3"><img src="assets/cabbage.webp" alt=""><b></b></button></div><article id="trailwide" class="trail-wide paper"><img src="assets/task_clean.webp" alt=""><div><small>ПУТЬ К ПЕРВОЙ ЭВОЛЮЦИИ</small><h2 id="trailwide-title"></h2><p id="trailwide-copy"></p></div><button id="trailwide-open" type="button" class="green">К заданию</button></article></div></section>
+<section class="view ramview" id="ram"><div class="heading"><img src="assets/ram_header.webp" alt="Бодание — мини-игра"></div><div class="raminfo paper">Нажми «Боднуть», когда указатель в золотой рамке. Одно бодание тратит 1 энергию.</div><div class="arena" id="arena"><img class="fighter" id="fighter" src="assets/goat1.webp" alt="Козёл готовится ударить"><img class="barrel" id="barrel" src="assets/barrel_v07.webp" alt="Бочка"></div><div class="ramcontrols wood"><h3>Точность удара · <span id="aimlabel">Прицелься!</span></h3><div class="meter"><span class="aimtarget" aria-hidden="true"></span><i class="needle" id="needle"></i></div><div class="hitrow"><div class="paper">Энергия<br><b id="ramenergy">5/5</b><small id="ramregen"></small></div><button id="hit" aria-label="Боднуть сейчас"><img src="assets/hit_button.webp" alt="Боднуть!"></button><div class="paper">Награда<br><b id="ramreward">до 60</b><img class="ram-currency" src="assets/cabbage.webp" alt="капусты"></div></div><button class="close" id="backram">Вернуться</button></div></section>
+<section class="view" id="exp"><div class="content"><div class="heading"><img src="assets/exp_header.webp" alt="Экспедиции"></div><div class="paper" style="padding:7px"><div class="expintro">Выбери маршрут. Награда фиксируется при отправке.</div><button class="camp-link wood" id="campopenexp" type="button">Локации · лагеря ›</button><div id="routemode" class="route-mode"></div><img class="route-map" src="assets/route_map.webp" alt="Карта горных маршрутов"><div class="routes" id="routes"></div></div><div class="current wood"><h3>Текущая экспедиция</h3><div id="current"></div></div><div class="development" id="expdev"></div><div class="expnote" id="expnote">В пути можно собирать капусту и покупать улучшения. Отправленный козёл не может бодаться до возвращения. Можно выбрать другого героя.</div></div></section>
+<section class="view" id="album"><div class="content"><div class="heading"><h2 class="wood">Альбом эволюций</h2></div><div class="paper collectionhead" id="albumsummary"></div><div class="collectiongrid" id="formcards"></div><p class="expnote">Открывай новые формы по порядку. Прежних козлов можно назначить помощниками в стадо.</p></div></section>
+<section class="view" id="herd"><div class="content"><div class="heading"><h2 class="wood">Стадо</h2></div><div class="paper collectionhead" id="herdsummary"></div><div class="development" id="herddev"></div><div class="collectiongrid" id="herdcards"></div><p class="expnote">Помощники усиливают базовый пассивный доход. Текущий герой не занимает место в стаде. Способность действует только у выбранного героя. Обучение сохраняется при смене героя.</p></div></section>
+<div class="status" id="status" aria-live="polite">Горный луг · готов к игре</div><nav class="nav"><button data-nav="home" class="selected" aria-current="page" aria-label="Главная"><img src="assets/nav_evo.webp" alt="Главная"></button><button data-nav="exp" aria-label="Экспедиции"><img src="assets/nav_exp.webp" alt="Экспедиции"></button><button data-nav="herd" aria-label="Стадо"><img src="assets/nav_herd.webp" alt="Стадо"></button><button data-nav="album" aria-label="Альбом"><img src="assets/nav_book.webp" alt="Альбом"></button></nav><div class="overlay" id="overlay"><div class="modal paper" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div></div></main>
+<script src="progress.js"></script>
+<script src="ambience.js"></script>
+<script src="pikabu.js" data-host="pikabu"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fullNumber=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const shortNumber=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
+const scientificNumber=new Intl.NumberFormat('ru-RU',{notation:'scientific',maximumFractionDigits:2});
+const fmt=n=>fullNumber.format(Math.floor(n));
+const compact=(n,threshold=10000)=>n<threshold?fmt(n):n>=1e15?scientificNumber.format(n):shortNumber.format(n);
+let s=freshProgress();
+const soundscape=createFarmSoundscape();
+function syncSoundscape(){
+ soundscape.setScene(s.activeCamp,s.sound&&canPlay()&&!document.hidden);
+}
+function activateSoundscape(event){
+ if(event.isTrusted&&event.target.closest?.('#app')&&
+    (event.type==='click'||event.key==='Enter'||event.key===' '))soundscape.activate();
+}
+document.addEventListener('click',activateSoundscape,true);
+document.addEventListener('keydown',activateSoundscape,true);
+const forms=[{name:'Упрямый козёл',level:1,herd:5,desc:'Первый друг горного луга.',poses:['goat0.webp','goat1.webp','goat2.webp']},{name:'Горный козёл',level:5,herd:40,desc:'Выносливый покоритель гор.',poses:['form1_0.webp','form1_1.webp','form1_2.webp']},{name:'Кристальный козёл',level:10,herd:60,desc:'Хранитель сияющих кристаллов.',poses:['form2_0.webp','form2_1.webp','form2_2.webp']},{"name":"Козёл-бандит","level":15,"herd":65,"desc":"Хитрый авантюрист с красным платком.","poses":["form3_0.webp","form3_1.webp","form3_2.webp"]},{"name":"Козёл-фермер","level":20,"herd":70,"desc":"Неутомимый хозяин горной фермы.","poses":["form4_0.webp","form4_1.webp","form4_2.webp"]},{"name":"Козёл-следопыт","level":25,"herd":75,"desc":"Искатель тайных троп и приключений.","poses":["form5_0.webp","form5_1.webp","form5_2.webp"]},{"name":"Козёл-рыцарь","level":30,"herd":85,"desc":"Защитник горных земель в стальных доспехах.","poses":["form6_0.webp","form6_1.webp","form6_2.webp"]},{"name":"Козёл-шаман","level":35,"herd":90,"desc":"Хранитель древних рун и духов гор.","poses":["form7_0.webp","form7_1.webp","form7_2.webp"]},{"name":"Ледяной козёл","level":40,"herd":100,"desc":"Повелитель морозных вершин.","poses":["form8_0.webp","form8_1.webp","form8_2.webp"]},{"name":"Огненный козёл","level":45,"herd":110,"desc":"Хранитель раскалённых ущелий.","poses":["form9_0.webp","form9_1.webp","form9_2.webp"]},{"name":"Грозовой козёл","level":50,"herd":120,"desc":"Повелитель горных гроз.","poses":["form10_0.webp","form10_1.webp","form10_2.webp"]},{"name":"Лесной страж","level":55,"herd":130,"desc":"Защитник древних лесов.","poses":["form11_0.webp","form11_1.webp","form11_2.webp"]},{"name":"Киберкозёл","level":60,"herd":145,"desc":"Технологический покоритель гор.","poses":["form12_0.webp","form12_1.webp","form12_2.webp"]},{"name":"Золотой козёл","level":65,"herd":160,"desc":"Хранитель золотых сокровищ.","poses":["form13_0.webp","form13_1.webp","form13_2.webp"]},{"name":"Король гор","level":70,"herd":180,"desc":"Властелин всех горных вершин.","poses":["form14_0.webp","form14_1.webp","form14_2.webp"]}];
+// Active hero specialization. Percentages are preliminary and not inherited by herd helpers.
+const talents=[
+ {name:'Упрямство',tap:10},
+ {name:'Горный таран',ram:15},
+ {name:'Кристальная добыча',expCab:20},
+ {name:'Ловкий добытчик',expCoin:25},
+ {name:'Урожайная ферма',passive:20},
+ {name:'Тайные тропы',expCab:15,expCoin:15},
+ {name:'Рыцарский удар',ram:30},
+ {name:'Руны изобилия',tap:15,passive:15},
+ {name:'Морозные находки',expCab:30},
+ {name:'Пламенный таран',ram:40},
+ {name:'Молниеносный сбор',tap:35},
+ {name:'Сила леса',passive:35},
+ {name:'Автоматизация',tap:25,passive:20},
+ {name:'Золотая жила',expCoin:40},
+ {name:'Воля короля',tap:20,ram:20}
+];
+const talent=(i=s.activeForm)=>talents[i]||{},talentPct=(k,i=s.activeForm)=>talent(i)[k]||0;
+const talentText=i=>{const t=talent(i),labels={tap:'за тап',ram:'за бодание',passive:'к пассивному доходу',expCab:'капусты из экспедиций',expCoin:'монет из экспедиций'};return t.name+': '+Object.keys(labels).filter(k=>t[k]).map(k=>'+'+t[k]+'% '+labels[k]).join(', ')};
+// Camp cards and hero backgrounds use dedicated illustrated scenes.
+const camps=[
+ {name:'Горный луг',short:'Горный луг',level:1,price:0,image:'assets/meadow.webp',desc:'Домашняя ферма. Без дополнительного бонуса.'},
+ {name:'Цветочная долина',short:'Долина',level:10,price:100,image:'assets/camp_valley.webp',tap:10,desc:'Плодородная долина · +10% капусты за тап.'},
+ {name:'Лагерь у водопада',short:'Водопад',level:25,price:300,image:'assets/camp_waterfall.webp',passive:15,desc:'Вода и сочная трава · +15% пассивного дохода.'},
+ {name:'Скалистый перевал',short:'Перевал',level:45,price:800,image:'assets/camp_pass.webp',ram:20,desc:'Тренировка среди скал · +20% капусты за бодание.'}
+];
+const camp=()=>camps[s.activeCamp]||camps[0],campPct=k=>camp()[k]||0;
+
+
+const form=()=>forms[s.activeForm],pose=n=>'assets/'+form().poses[n],herdBonus=()=>s.herd.reduce((a,i)=>a+helperBonus(i),0),basePassive=()=>s.up[3]*(1+s.advanced[1]*.15),passive=()=>basePassive()*(1+herdBonus()/100)*(100+talentPct('passive'))/100*(100+campPct('passive'))/100,nextForm=()=>forms.findIndex((f,i)=>!s.forms.includes(i));
+const trainingLevel=i=>s.training[i]||0,helperBonus=i=>Math.round(forms[i].herd*(1+.1*trainingLevel(i))),trainCost=i=>Math.ceil(25*(1+i*.25)*2**trainingLevel(i)),slotPrices=[50,150,400,1000],slotLevels=[10,20,35,50],gearPrices=[2,5,10,20,40];
+let view='home',aim=0,aimStart=0,hitLock=false,raf=0;
+const routeData=[{name:'Луг',min:5,reward:[100,10,0]},{name:'Водопад',min:15,reward:[350,30,1]},{name:'Перевал',min:30,reward:[800,70,3]}];
+const catalog={forms:forms.length,camps:camps.length,routes:routeData};
+const cap=()=>5+s.up[2]*2,level=()=>1+Math.floor(Math.sqrt(s.xp/100)),cost=i=>Math.ceil([15,50,45,30][i]*1.65**s.up[i]),baseRamBonus=()=>Math.floor(60*(1+.25*s.up[1])*(1+.1*s.advanced[2])),bonus=()=>Math.floor(baseRamBonus()*(100+talentPct('ram'))*(100+campPct('ram'))/10000),duration=i=>routeData[i].min*60000;
+let statusTimer,gameStatus='',saveNotice='',cloudNotice='';
+function paintStatus(){
+ const text=saveNotice||cloudNotice||gameStatus;
+ if($('status').textContent!==text){$('status').textContent=text;$('status').title=text;}
+}
+function setStatus(text){gameStatus=text;paintStatus()}
+function setSaveNotice(text){saveNotice=text;paintStatus()}
+function message(text,hold=2800){
+ setStatus(text);
+ clearTimeout(statusTimer);
+ statusTimer=setTimeout(()=>setStatus(camp().name+' · '+(s.exp?'экспедиция':'ферма')),hold);
+}
+function clock(ms){let n=Math.max(0,Math.ceil(ms/1000));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}
+const incomeText=n=>Number(n.toFixed(2)).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const expHero=()=>s.exp&&(s.forms.includes(s.exp.hero)?s.exp.hero:s.activeForm),ramBusy=()=>!!(s.exp&&Date.now()<s.exp.end&&expHero()===s.activeForm);
+function render(){const l=level(),lo=100*(l-1)**2,hi=100*l*l;$('tapstat').textContent=incomeText(tapIncome());$('passivestat').textContent=incomeText(passive());const hero=$('hero');if(hero.dataset.camp!==String(s.activeCamp))hero.dataset.camp=String(s.activeCamp);$('campopen').textContent=camp().short+' ›';$('campopen').title=camp().name+' · Локации';['cab','coin','gem'].forEach(k=>{let el=$(k);el.textContent=compact(s[k]);el.parentElement.title=fmt(s[k])});$('rank').textContent=form().name+' · Ур. '+l+(nextForm()>0&&l>=forms[nextForm()].level?' · Эволюция!':'');$('rank').title=talentText(s.activeForm)+' · Открыть альбом';$('rank').classList.toggle('evoavailable',nextForm()>0&&l>=forms[nextForm()].level);if($('goat').getAttribute('src')!==pose(0))$('goat').src=pose(0);if(!hitLock&&$('fighter').getAttribute('src')!==pose(1))$('fighter').src=pose(1);const pic=document.querySelector('.progress>img');if(pic.getAttribute('src')!==pose(0))pic.src=pose(0);$('xpbar').style.width=(100*(s.xp-lo)/(hi-lo))+'%';$('xptext').textContent=fmt(s.xp-lo)+' / '+fmt(hi-lo);$('next-evo').textContent=nextForm()<0?'15 из 15':l>=forms[nextForm()].level?'Форма готова':'Форма · ур. '+forms[nextForm()].level;renderLive();$('ramenergy').textContent=s.energy+'/'+cap();$('ramreward').textContent=bonus();if(view==='album'||view==='herd')renderCollection();['+'+tapIncome()+' за тап','+'+25*s.up[1]+'% награды','Максимум '+cap()+' ед.','+'+Number(passive().toFixed(2)).toLocaleString('ru-RU')+'/сек.'].forEach((x,i)=>$('u'+i).textContent='Ур. '+s.up[i]+' · '+x);document.querySelectorAll('[data-up]').forEach(b=>{let i=+b.dataset.up;const amount=cost(i), price=compact(amount,1e9), exact=fmt(amount);
+ b.querySelector('b').textContent=price;
+ b.title=exact+' капусты';
+ b.setAttribute('aria-label',b.closest('.up').querySelector('strong').textContent+' · '+b.title);
+ b.disabled=s.cab<amount});$('farmready').textContent=advancedDefs.some((d,i)=>canAdvance(i))?' •':' ';$('giftlabel').textContent=Date.now()>=s.gift?'Забрать подарок':clock(s.gift-Date.now()).slice(3);if(view==='exp')renderExp();}
+function add(n,xp=n){
+ s.cab=Math.round((s.cab+n)*100)/100;
+ s.xp=Math.round((s.xp+xp)*100)/100;
+ save();
+ render();
+}
+function fly(from){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelectorAll('#app > .fly').length>=8)return;let a=$('app').getBoundingClientRect(),r=from.getBoundingClientRect(),t=$('cab').getBoundingClientRect(),im=document.createElement('img');im.className='fly';im.src='assets/cabbage.webp';im.style.left=(r.left+r.width/2-a.left-12)+'px';im.style.top=(r.top+r.height*.45-a.top)+'px';$('app').append(im);let dx=t.left+t.width/2-r.left-r.width/2,dy=t.top-r.top-r.height*.45;im.animate([{transform:'translate(0,0) scale(.8)',opacity:1},{transform:`translate(${dx*.4}px,${dy*.25-25}px) scale(1.1)`,opacity:1,offset:.35},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.2}],{duration:480,easing:'ease-in-out'}).onfinish=()=>im.remove()}
+// Experimental soft XP: rewards and existing accumulated XP remain unchanged.
+const tapXP=()=>Math.floor(Math.sqrt(1+s.up[0])),ramXP=()=>Math.floor(60*Math.sqrt(baseRamBonus()/60)),passiveXP=()=>Math.min(1.5,passive()*.1);
+function tap(){if(!canPlay()||modalIsOpen())return;dayCheck();s.taps++;add(tapIncome(),tapXP());soundscape.noteTap();let g=$('goat');g.classList.remove('tap');void g.offsetWidth;g.classList.add('tap');if(s.taps%3===0)fly(g);if(s.taps===30)message('Задание выполнено!');} $('goat').addEventListener('animationend',e=>{if(e.animationName==='tap')$('goat').classList.remove('tap')}); $('goat').onclick=tap;$('goat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}};
+function navigate(v){if(hitLock)return;view=v;document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===v));document.querySelectorAll('.nav button').forEach(b=>{b.classList.toggle('selected',b.dataset.nav===v);if(b.dataset.nav===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(v==='ram'){$('fighter').src=pose(1);aimStart=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf);render()};document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{let i=+b.dataset.up,c=cost(i);if(!canPlay()||modalIsOpen()||s.cab<c)return;s.cab-=c;s.up[i]++;if(i===2)s.energy=Math.min(cap(),s.energy+2);save();render();message('Улучшение приобретено')});
+let returnFocus=null;
+const backgroundControls=[...document.querySelectorAll('#app > .top, #app > .view, #app > .nav')];
+const modalIsOpen=()=>$('overlay').classList.contains('open');
+function syncInteraction(){
+ for(const section of backgroundControls)section.inert=!canPlay()||modalIsOpen();
+ syncSoundscape();
+}
+function modal(title,body,actions=[]){
+ if(!canPlay())return;
+ if(!modalIsOpen())returnFocus=document.activeElement;
+ const panel=$('modal');
+ const sameDialog=modalIsOpen()&&$('modal-title')?.textContent===title;
+ const scrollTop=sameDialog?panel.scrollTop:0;
+ const focusIndex=sameDialog?[...panel.querySelectorAll('button')].indexOf(document.activeElement):-1;
+ panel.className='modal paper';
+ panel.innerHTML='<h2 id="modal-title" tabindex="-1">'+title+'</h2>'+body;
+ $('overlay').classList.add('open');
+ for(const [label,action] of actions){
+  const button=document.createElement('button');
+  button.className='green';
+  button.textContent=label;
+  button.onclick=()=>{if(canPlay()&&modalIsOpen())action()};
+  panel.append(button);
+ }
+ const button=document.createElement('button');
+ button.className='close';
+ button.textContent='Закрыть';
+ button.onclick=()=>close();
+ panel.append(button);
+ syncInteraction();
+ panel.scrollTop=0;
+ $('modal-title').focus({preventScroll:true});
+ if(sameDialog)queueMicrotask(()=>{
+  if(!modalIsOpen()||$('modal-title')?.textContent!==title)return;
+  const replacement=panel.querySelectorAll('button')[focusIndex];
+  if(replacement&&!replacement.disabled)replacement.focus({preventScroll:true});
+  panel.scrollTop=scrollTop;
+ });
+}
+function close(restore=true){
+ if(!modalIsOpen())return;
+ $('overlay').classList.remove('open');
+ syncInteraction();
+ if(restore&&canPlay()){
+  const target=returnFocus?.isConnected&&returnFocus!==document.body&&returnFocus.getClientRects().length&&!returnFocus.disabled?
+    returnFocus:document.querySelector('.nav button.selected')||$('goat');
+  target.focus({preventScroll:true});
+ }
+ returnFocus=null;
+}
+document.addEventListener('keydown',event=>{
+ if(!modalIsOpen())return;
+ if(event.key==='Escape'){
+  event.preventDefault();
+  close();
+  return;
+ }
+ if(event.key!=='Tab')return;
+ const buttons=[...$('modal').querySelectorAll('button:not(:disabled)')].filter(button=>button.getClientRects().length);
+ const first=buttons[0],lastButton=buttons.at(-1),focused=document.activeElement;
+ if(!buttons.includes(focused)||event.shiftKey&&focused===first||!event.shiftKey&&focused===lastButton){
+  event.preventDefault();
+  (event.shiftKey?lastButton:first)?.focus();
+ }
+});
+$('gift').onclick=()=>{
+ if(Date.now()<s.gift)return modal('Подарок','<p>Следующий через '+clock(s.gift-Date.now())+'</p>');
+ modal('Подарок','<p>Получить 25 капусты.</p>',[['Забрать',()=>{
+  if(Date.now()<s.gift)return;
+  s.gift=Date.now()+300000;
+  add(25);
+  close();
+  fly($('gift'));
+  message('Подарок: +25 капусты');
+ }]]);
+};
+$('quests').onclick=showQuests;
+const quests=[{id:'tap',title:'Заботливый хозяин',desc:'Погладь козла 30 раз',n:30,get:()=>s.taps,reward:40,icon:'click_icon'},{id:'ram',title:'Крепкие рога',desc:'Сделай 3 удара',n:3,get:()=>s.hits,reward:75,icon:'ram_icon'},{id:'exp',title:'Покоритель гор',desc:'Заверши экспедицию',n:1,get:()=>s.expDone,reward:100,icon:'exp_clean'}];
+function dayCheck(){const d=new Date().toDateString();if(canPlay()&&s.day!==d){s.day=d;s.taps=0;s.hits=0;s.expDone=0;s.claims={};save()}}
+function showQuests(){dayCheck();modal('Ежедневные задания','<div class="questintro">Горные подвиги · заслужи награды!</div><div id="questlist"></div>');$('modal').classList.add('questmodal');let list=$('questlist');quests.forEach(q=>{let done=q.get()>=q.n,claimed=s.claims[q.id],row=document.createElement('div');row.className='questrow';row.innerHTML=`<img src="assets/${q.icon}.webp" alt=""><div><strong>${q.title}</strong><small>${q.desc} · ${Math.min(q.get(),q.n)}/${q.n}</small><div class="bar"><i style="width:${100*Math.min(1,q.get()/q.n)}%"></i></div></div><button class="green" ${!done||claimed?'disabled':''}>${claimed?'Получено':done?'Забрать':'+'+q.reward}</button>`;row.querySelector('button').onclick=()=>{if(!canPlay()||s.claims[q.id]||q.get()<q.n)return;s.claims[q.id]=true;add(q.reward);celebrate(q.reward,q.title)};list.append(row)})}
+function fanfare(){
+ if(!s.sound||!canPlay())return;
+ const output=soundscape.activate();
+ if(!output)return;
+ try{
+  const audio=output.context,t=audio.currentTime;
+  [523,659,784,1047].forEach((frequency,i)=>{
+   const oscillator=audio.createOscillator(),gain=audio.createGain(),start=t+i*.09;
+   oscillator.type='triangle';
+   oscillator.frequency.value=frequency;
+   gain.gain.setValueAtTime(0,start);
+   gain.gain.linearRampToValueAtTime(.13,start+.025);
+   gain.gain.exponentialRampToValueAtTime(.001,start+.29);
+   oscillator.connect(gain);
+   gain.connect(output);
+   oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+   oscillator.start(start);
+   oscillator.stop(start+.3);
+  });
+ }catch{}
+}
+function celebrate(n,title){fanfare();modal('Задание выполнено!','<div class="rewardhero"><img src="assets/cabbage.webp" alt=""><strong>+'+n+'</strong><p>'+title+' · Отличная работа, герой!</p></div>',[['Продолжить',showQuests]]);$('modal').classList.add('rewardmodal');for(let i=0;i<24;i++){let el=document.createElement('i');el.className='confetti';el.style.setProperty('--dx',(Math.random()*300-150)+'px');el.style.setProperty('--dy',(Math.random()*240-120)+'px');el.style.background=['#f6c65a','#98cf48','#ffedb7'][i%3];$('modal').append(el);setTimeout(()=>el.remove(),1200)}}
+function regenLeft(){return s.energy>=cap()?0:Math.max(0,30000-(Date.now()-s.regen))}
+// Keep live HUD image nodes stable across the 250 ms render loop.
+function liveCard(id,icon,heading,detail){const el=$(id);if(!el.firstElementChild){const img=document.createElement('img');img.src=icon;img.alt='';const group=document.createElement('div');group.append(document.createElement('b'),document.createElement('small'));el.append(img,group)}const b=el.querySelector('b'),small=el.querySelector('small');if(b.textContent!==heading)b.textContent=heading;if(small.textContent!==detail)small.textContent=detail}
+function renderLive(){dayCheck();let ready=quests.filter(q=>q.get()>=q.n&&!s.claims[q.id]).length;$('taskbadge').hidden=!ready;$('taskbadge').textContent=ready;let left=regenLeft(),exp=s.exp,remaining=exp?Math.max(0,exp.end-Date.now()):0;liveCard('energylive','assets/energy_icon.webp','Энергия '+s.energy+'/'+cap(),left?' +1 через '+clock(left).slice(3):'Полный запас');let r=$('ramregen');r.textContent=left?' +1 через '+clock(left).slice(3):'Полный запас';paintTrail();let block=ramBusy(),reason=block?'Козёл в пути':!s.energy?'Нет энергии':'';$('ramlaunch').disabled=false;$('ramlaunch').dataset.blocked=String(!!reason);$('ramlaunch').title=reason||'Боднуть';$('ramlaunch').setAttribute('aria-label',reason?'Бодание: '+reason+'. Подробнее':'Боднуть');$('ramstate').hidden=!reason;$('ramstate').textContent=reason;$('hit').disabled=hitLock||!s.energy||block;}
+const trailSteps=[
+ {name:'Подготовь ферму',text:'Купи любое основное улучшение. Подарок даёт 25 капусты, а первое улучшение силы стоит 15.',n:1,get:()=>Number(s.up.some(Boolean)),cab:10,xp:30,target:'up'},
+ {name:'Попади в цель',text:'Сделай два точных удара. Нажми «Боднуть», когда указатель попадёт в золотую рамку.',n:2,get:()=>s.trailExact,cab:25,xp:140,target:'ram'},
+ {name:'Пройди горную тропу',text:'Отправь козла по любому маршруту и забери добычу после возвращения. «Луг» занимает 5 минут.',n:1,get:()=>s.trailRoutes,cab:80,xp:360,target:'exp'},
+ {name:'Открой Горного козла',text:'Подними уровень до 5 и открой Горного козла в альбоме. Точные удары приносят больше опыта, чем обычный сбор.',n:1,get:()=>Number(s.forms.includes(1)),cab:80,xp:260,target:'album'},
+ {name:'Собери стадо',text:'Назначь прежнего козла помощником в стадо. Помощник увеличивает доход, если куплен пассивный сбор.',n:1,get:()=>s.herd.length,cab:125,xp:150,target:'herd'},
+];
+const trailCurrent=()=>trailSteps[s.trailStage];
+function paintTrail(){
+ const t=trailCurrent();
+ liveCard('explive','assets/task_clean.webp',t?'Тропа горца · '+(s.trailStage+1)+'/5':'Тропа пройдена',t?t.get()>=t.n?'Забрать награду':t.name:'Альбом и ферма открыты');
+ const ready=!!t&&t.get()>=t.n;
+ $('explive').dataset.ready=String(ready);
+ const title=t?t.name:'Тропа пройдена',detail=t?(ready?'Задание выполнено. Забери награду.':t.text):'Открывай новые формы, расширяй стадо и меняй лагеря.';
+ if($('trailwide-title').textContent!==title){$('trailwide-title').textContent=title;}
+ if($('trailwide-copy').textContent!==detail){$('trailwide-copy').textContent=detail;}
+ $('trailwide-open').textContent=ready?'Забрать награду':t?'К заданию':'В альбом';
+ $('trailwide').hidden=!t;
+}
+function showTrail(){
+ const t=trailCurrent(),idx=s.trailStage;
+ if(!t){modal('Тропа горца пройдена','<p>Ты освоил бодание, экспедиции, эволюцию и стадо. Дальше открывай новые формы и лагеря.</p>',[['Открыть альбом',()=>{close();navigate('album')}]]);return;}
+ const ready=t.get()>=t.n;
+ const step=()=>{
+  if(ready){if(s.trailStage!==idx||t.get()<t.n)return;s.trailStage++;add(t.cab,t.xp);fanfare();showTrail();return;}
+  close();
+  if(t.target==='ram')openRam();
+  else if(t.target==='up'){navigate('home');$('up0').scrollIntoView({block:'nearest'});if(!$('up0').querySelector('button').disabled)$('up0').querySelector('button').focus({preventScroll:true});}
+  else {navigate(t.target);if(t.target==='exp'&&s.exp)$('current').scrollIntoView({block:'nearest'});}
+ };
+ modal('Тропа горца · '+(idx+1)+'/5','<div class="trail-box"><strong>'+t.name+' · '+Math.min(t.n,t.get())+'/'+t.n+'</strong><p>'+t.text+'</p><p class="trail-prize">Награда: '+t.cab+' капусты и '+t.xp+' опыта</p></div>',[[ready?'Забрать награду':{up:'К улучшениям',ram:'К боданию',exp:'К экспедиции',album:'В альбом',herd:'К стаду'}[t.target],step]]);
+}
+$('explive').onclick=showTrail;$('trailwide-open').onclick=showTrail;
+function showSettings(){modal('Настройки','<p>Управление звуком и сохранённым прогрессом.</p>',[['Накопленный урожай: '+fmt(s.offlinePending),()=>{if(s.offlinePending)showOffline();else message('Нет накопленного урожая')}],['Звуки игры: '+(s.sound?'вкл.':'выкл.'),()=>{s.sound=!s.sound;save();syncSoundscape();if(s.sound)soundscape.activate();showSettings()}],['Сбросить прогресс',()=>modal('Сбросить прогресс?','<p>Все накопления будут удалены.</p>',[['Подтвердить сброс',()=>{s=freshProgress();last=Date.now();save();close();navigate('home');message('Игра начата заново')} ]])]]);}
+$('settings').onclick=showSettings;
+function openRam(){
+ if(!canPlay())return;
+ if(ramBusy()){
+   const others=s.forms.filter(i=>i!==expHero());
+   modal('Козёл в экспедиции','<p>'+form().name+' сейчас в пути. Возвращение через '+clock(s.exp.end-Date.now())+'.</p><p>'+(others.length?'Выбери другого открытого козла для бодания. Он станет активным героем; помощник освободит место в стаде.':'Других козлов пока нет. Дождись возвращения или открой следующую форму в альбоме.')+'</p><div class="ram-choice" id="ramchoices"></div>',[['Перейти к экспедиции',()=>{close();navigate('exp')}],['Открыть альбом',()=>{close();navigate('album')}]]);
+   for(const i of others){let button=document.createElement('button');button.className='green';button.textContent=forms[i].name;button.onclick=()=>{if(!s.forms.includes(i)||i===expHero()&&s.exp&&Date.now()<s.exp.end)return;selectForm(i,false);openRam()};$('ramchoices').append(button)}
+   return;
+ }
+ if(!s.energy){modal('Нет энергии','<p>Следующая единица энергии через '+clock(regenLeft())+'. Улучшение «Запас энергии» увеличивает вместимость.</p>');return}
+ close();navigate('ram');
+}
+$('ramlaunch').onclick=openRam;$('backram').onclick=()=>navigate('home');function loop(t){if(view!=='ram')return;if(!hitLock&&canPlay()&&!modalIsOpen()){aim=(1-Math.cos((t-aimStart)*Math.PI*2/1900))/2;$('needle').style.left=(100*aim)+'%';$('aimlabel').textContent=aim>=.4&&aim<=.6?'Точно!':'Прицелься!'}raf=requestAnimationFrame(loop)}
+$('hit').onclick=()=>{
+ if(!canPlay()||modalIsOpen()||hitLock||s.energy<=0||ramBusy())return;
+ dayCheck();
+ hitLock=true;
+ const exact=aim>=.4&&aim<=.6,near=aim>=.23&&aim<=.77;
+ const n=exact?bonus():near?Math.round(bonus()*.4):5;
+ const xp=exact?ramXP():near?Math.round(ramXP()*.4):5;
+ if(s.energy===cap())s.regen=Date.now();
+ s.energy--;
+ s.hits++;
+ if(exact)s.trailExact=Math.min(99,s.trailExact+1);
+ // Commit all effects of the same input before any animation or deferred callback.
+ add(n,xp);
+ const fighter=$('fighter');
+ fighter.src=pose(2);
+ fighter.classList.remove('strike');
+ void fighter.offsetWidth;
+ fighter.classList.add('strike');
+ $('aimlabel').textContent=exact?'Точно!':near?'Неплохо':'Мимо';
+ setTimeout(()=>{
+  if(exact||near){
+   $('barrel').classList.add('broken');
+   const flash=document.createElement('div');
+   flash.className='impact';
+   $('arena').append(flash);
+   setTimeout(()=>flash.remove(),500);
+   for(let i=0;i<9;i++){
+    const piece=document.createElement('div');
+    piece.className='chip';
+    piece.style.setProperty('--x',(Math.random()*160-55)+'px');
+    piece.style.setProperty('--y',(-Math.random()*120)+'px');
+    $('arena').append(piece);
+    setTimeout(()=>piece.remove(),600);
+   }
+  }
+  fly(fighter);
+  message((exact?'Точный удар':near?'Удар':'Промах')+': +'+n+' капусты');
+ },210);
+ setTimeout(()=>{
+  fighter.classList.remove('strike');
+  fighter.src=pose(1);
+  $('barrel').classList.remove('broken');
+  hitLock=false;
+  renderLive();
+  if(!s.energy){navigate('home');message('Энергия закончилась · +1 через '+clock(regenLeft()).slice(3));}
+  else aimStart=performance.now();
+ },750);
+};
+function renderExp(){let mode=$('routemode');mode.textContent='Маршруты · 5 / 15 / 30 мин.';mode.classList.remove('test');let r=$('routes');if(!r.children.length){routeData.forEach((v,i)=>{let d=document.createElement('div');d.className='route paper';d.innerHTML=`<h3></h3><img class="land" src="assets/route${i}.webp" alt="${v.name}"><b style="font-size:11px">${v.name}</b><div class="loot"><img src="assets/cabbage.webp" alt="">${v.reward[0]} <img src="assets/coin.webp" alt="">${v.reward[1]} ${v.reward[2]?'<img src="assets/gem.webp" alt="">'+v.reward[2]:''}</div><button class="green">Отправить</button>`;d.querySelector('button').onclick=()=>{if(!canPlay()||modalIsOpen()||s.exp||hitLock)return;
+ const hero=s.activeForm,reward=routeReward(i),xp=routeBaseReward(i)[0],gear=s.expGear;
+ modal('Маршрут «'+v.name+'»','<p>'+forms[hero].name+' отправится на '+v.min+' мин. Пока он в пути, сбор капусты доступен, но для бодания нужен другой козёл.</p><div class="reward-summary">'+rewardHtml(reward)+'</div>',[['В путь',()=>{
+ if(s.exp||hitLock)return;const start=Date.now();s.exp={i,start,end:start+duration(i),fast:false,reward,xp,gear,hero};save();close();render();message('Козёл отправился: '+v.name);
+ }]])};r.append(d)})}Array.from(r.children).forEach((d,i)=>{d.querySelector('h3').textContent=routeData[i].min+' мин.';d.querySelector('button').disabled=!!s.exp;let loot=d.querySelector('.loot'),r=routeReward(i),sig=r.join('/');if(loot.dataset.reward!==sig){loot.dataset.reward=sig;loot.innerHTML=rewardHtml(r)}});renderExpDev();let c=$('current');if(!s.exp){c.innerHTML='<p>Выбери один из трёх маршрутов.</p>';return}let v=routeData[s.exp.i],remaining=s.exp.end-Date.now(),pct=100*Math.min(1,Math.max(0,(Date.now()-s.exp.start)/(s.exp.end-s.exp.start)));if(!c.querySelector('#expclock'))c.innerHTML='<p id="expname"></p><div class="snapshot" id="expreward"></div><div class="bar"><i id="expbar"></i><b id="expclock"></b></div><button class="green" id="claim">Забрать награду</button>'; $('expname').textContent=v.name+' · '+forms[expHero()].name+' · '+(remaining<=0?'вернулся':'в пути')+((s.exp.fast??(s.exp.end-s.exp.start<60000))?' · тестовая':'');let rr=s.exp.reward||v.reward,rs=rr.join('/');if($('expreward').dataset.reward!==rs){$('expreward').dataset.reward=rs;$('expreward').innerHTML='Награда: '+rewardHtml(rr)}$('expbar').style.width=pct+'%';$('expclock').textContent=clock(remaining);$('claim').disabled=remaining>0;$('claim').onclick=()=>{if(!canPlay()||modalIsOpen()||!s.exp||Date.now()<s.exp.end)return;dayCheck();let [a,b,g]=s.exp.reward||routeData[s.exp.i].reward,xp=Number.isFinite(s.exp.xp)&&s.exp.xp>=0?s.exp.xp:a;s.exp=null;s.expDone++;s.trailRoutes=Math.min(99,s.trailRoutes+1);s.coin+=b;s.gem+=g;add(a,xp);message('Экспедиция: +'+a+' капусты, +'+b+' монет'+(g?', +'+g+' крист.':''));fly($('current'));save();fanfare();modal('Экспедиция завершена!','<p>Козёл вернулся с добычей!</p><div class="reward-summary">'+rewardHtml([a,b,g])+'</div>')}}
+document.querySelectorAll('[data-currency]').forEach(b=>b.onclick=()=>{let kind=b.dataset.currency;const info={cab:['Капуста','Основной ресурс. Тратится на основные улучшения и развитие фермы.'],coin:['Монеты','Награда за экспедиции. Тратятся на места в стаде, обучение козлов и открытие лагерей.'],gem:['Кристаллы','Редкая награда за экспедиции. Улучшает походное снаряжение: до +50% капусты и монет за новые маршруты.']};modal(info[kind][0],'<p>Баланс: '+fmt(s[kind])+'</p><p>'+info[kind][1]+'</p>')});
+const currencyIcon=(kind)=>'<img src="assets/'+({cab:'cabbage',coin:'coin',gem:'gem'}[kind])+'.webp" alt="">';
+const currencyValue=(kind,n)=>currencyIcon(kind)+fmt(n);
+function buySlot(){if(!canPlay()||modalIsOpen())return;let i=s.herdSlots-2;if(i>=4||level()<slotLevels[i]||s.coin<slotPrices[i])return;s.coin-=slotPrices[i];s.herdSlots++;save();render();fanfare();message('Открыто новое место в стаде!')}
+function trainHelper(i){if(!canPlay()||modalIsOpen()||!s.forms.includes(i)||trainingLevel(i)>=5||s.coin<trainCost(i))return;s.coin-=trainCost(i);s.training[i]=trainingLevel(i)+1;save();render();message(forms[i].name+' · обучение '+trainingLevel(i)+'/5')}
+function buyGear(){if(!canPlay()||modalIsOpen())return;let i=s.expGear;if(i>=5||s.gem<gearPrices[i])return;s.gem-=gearPrices[i];s.expGear++;save();render();fanfare();message('Снаряжение улучшено!')}
+function routeBaseReward(i){return routeData[i].reward.map((v,j)=>j===2?v:Math.round(v*(100+10*s.expGear)/100))}
+function routeReward(i){return routeBaseReward(i).map((v,j)=>j===2?v:Math.round(v*(100+talentPct(j===0?'expCab':'expCoin'))/100))}
+function rewardHtml(r){return r.map((n,j)=>n?'<span>'+currencyValue(['cab','coin','gem'][j],n)+'</span>':'').join(' ')}
+function renderHerdDev(){let i=s.herdSlots-2,done=i>=4,c=slotPrices[i],l=slotLevels[i];$('herddev').innerHTML='<h3 class="devhead wood">Развитие стада</h3><div class="devcard paper"><img src="assets/nav_herd.webp" alt=""><div><h3>Вместимость стада · '+s.herdSlots+'/6</h3><small>'+(done?'Все места открыты': 'Следующее место: ур. '+l+' · '+fmt(c)+' монет')+'</small></div><button id="buyslot" class="green" '+(done||level()<l||s.coin<c?'disabled':'')+'>'+(done?'Максимум':currencyValue('coin',c))+'</button></div><div class="devcard paper"><img src="assets/passive_icon.webp" alt=""><div><h3>Обучение помощников</h3><small>5 рангов. За ранг +10% от исходного бонуса козла (округляется до целого).</small></div><span class="herdlabel">+50% макс.</span></div>';$('buyslot').onclick=buySlot}
+let gearSignature='';function renderExpDev(){let sig=[s.expGear,s.gem].join('/');if(sig===gearSignature&&$('expdev').children.length)return;gearSignature=sig;let i=s.expGear,done=i>=5,c=gearPrices[i];$('expdev').innerHTML='<h3 class="devhead wood">Снаряжение путешественника</h3><div class="devcard paper"><img src="assets/exp_clean.webp" alt=""><div><h3>Походное снаряжение · '+i+'/5</h3><small>+'+i*10+'% капусты и монет. '+(done?'Максимальный ранг.':'Следующий ранг: +'+(i+1)*10+'%.')+' Только для новых экспедиций.</small></div><button class="green" id="buygear" '+(done||s.gem<c?'disabled':'')+'>'+(done?'Максимум':currencyValue('gem',c))+'</button></div>';$('buygear').onclick=buyGear}
+let collSignature='';
+function renderCollection(){let sig=JSON.stringify([view,s.forms,s.herd,s.activeForm,level(),s.up[3],s.advanced,s.herdSlots,s.training,s.coin,ramBusy(),s.exp?.hero,s.exp&&Date.now()<s.exp.end]);if(sig===collSignature)return;collSignature=sig;if(view==='album'){$('albumsummary').innerHTML=`<strong>Открыто ${s.forms.length} из ${forms.length}</strong><small>Уровень героя ${level()} · ${nextForm()===-1?'Все доступные формы открыты':level()>=forms[nextForm()].level?'Новая эволюция доступна!':'Следующая форма на ур. '+forms[nextForm()].level}</small><small class="herdlabel">Способность героя: ${talentText(s.activeForm)}</small>`;let root=$('formcards');root.replaceChildren();forms.forEach((f,i)=>{let unlocked=s.forms.includes(i),active=s.activeForm===i,ready=!unlocked&&i===nextForm()&&level()>=f.level;let card=document.createElement('article');card.className='formcard paper'+(!unlocked?' locked':'')+(active?' activeform':'');card.innerHTML=`<img class="portrait" src="assets/${unlocked?f.poses[0]:'sil'+i+'.webp'}" alt="${unlocked?f.name:'Силуэт закрытой формы'}"><h3>${unlocked||ready?f.name:'Неизвестная форма'}</h3><small>${unlocked?f.desc+(s.exp&&Date.now()<s.exp.end&&expHero()===i?' · В экспедиции':''):ready?'Готов к эволюции!':'Открытие на уровне '+f.level}</small>${unlocked||ready?`<small class="herdlabel">${talentText(i)}</small>`:''}<button class="green" ${active||(!unlocked&&!ready)?'disabled':''}>${active?'Текущая форма':unlocked?'Выбрать':ready?'Эволюционировать':'Закрыто'}</button>`;card.querySelector('button').onclick=()=>{if(ready)modal('Новая эволюция','<div class="profile"><img src="assets/'+f.poses[0]+'" alt=""><div><h3>'+f.name+'</h3><p>'+f.desc+'</p><p>'+talentText(i)+'</p></div></div>',[['Открыть форму',()=>{if(i!==nextForm()||level()<f.level)return;s.forms.push(i);s.training[i]=0;selectForm(i,true)}]]);else if(unlocked)selectForm(i,false)};root.append(card)}) }else if(view==='herd'){$('herdsummary').innerHTML=`<strong>Помощники ${s.herd.length}/${s.herdSlots} · +${herdBonus()}%</strong><div class="herdstats"><span>Базовый доход<b>${Number(basePassive().toFixed(2)).toLocaleString('ru-RU')}/сек.</b></span><span>Итоговый доход<b>${Number(passive().toFixed(2)).toLocaleString('ru-RU')}/сек.</b></span></div><small>${s.up[3]?'Стадо усиливает автоматический сбор капусты.':'Купи улучшение «Пассивный доход», чтобы помощники начали приносить капусту.'}</small>`;renderHerdDev();let root=$('herdcards');root.replaceChildren();s.forms.forEach(i=>{let f=forms[i],active=i===s.activeForm,assigned=s.herd.includes(i),t=trainingLevel(i),c=trainCost(i);let card=document.createElement('article');card.className='formcard paper'+(assigned?' activeform':'');card.innerHTML=`<img class="portrait" src="assets/${f.poses[0]}" alt="${f.name}"><h3>${f.name}</h3><small><b class="herdlabel">+${helperBonus(i)}% к пассивному доходу</b><br>Обучение ${t}/5 · ${active?'герой':assigned?'помощник':'свободен'}</small><button class="green assign" ${active||(!assigned&&s.herd.length>=s.herdSlots)?'disabled':''}>${active?'Текущий герой':assigned?'Убрать из стада':s.herd.length>=s.herdSlots?'Нет места':'Назначить'}</button><button class="train" ${t>=5||s.coin<c?'disabled':''}>${t>=5?'Обучен полностью':'Обучить · '+currencyValue('coin',c)}</button>`;card.querySelector('.assign').onclick=()=>{if(!canPlay()||modalIsOpen()||i===s.activeForm)return;if(s.herd.includes(i))s.herd=s.herd.filter(x=>x!==i);else if(s.herd.length<s.herdSlots)s.herd.push(i);save();render()};card.querySelector('.train').onclick=()=>trainHelper(i);root.append(card)})}}
+
+function selectForm(i,celebration){if(!canPlay()||hitLock||!s.forms.includes(i))return;if(!away)settleActive(Date.now());s.activeForm=i;s.herd=s.herd.filter(x=>x!==i);save();navigate('home');if(modalIsOpen())close();else $('goat').focus({preventScroll:true});if(celebration){let g=$('goat');g.classList.remove('evoflash');void g.offsetWidth;g.classList.add('evoflash');setTimeout(()=>g.classList.remove('evoflash'),1250);fanfare();message('Новая форма: '+forms[i].name+'!')}}
+$('rank').onclick=()=>navigate('album');$('rank').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navigate('album')}};
+// Farm progression: preserve previous save key and baseline upgrade formulas.
+const advancedDefs=[
+ {name:'Богатый урожай',icon:'cabbage',level:5,price:250,mult:2,desc:'На 20% больше капусты за тап за каждый ранг. Опыт не увеличивает.'},
+ {name:'Фермерская мастерская',icon:'passive_icon',level:10,price:700,mult:2,desc:'На 15% больше базового пассивного дохода за ранг; бонус стада применяется сверху.'},
+ {name:'Рогатая мощь',icon:'ram_icon',level:15,price:1500,mult:2,desc:'На 10% больше награды за точное бодание за ранг.'},
+ {name:'Хранилище урожая',icon:'gift_clean',level:5,price:500,mult:2,desc:'На 2 часа больше хранения офлайн-дохода за ранг.'}
+];
+const tapIncome=()=>Math.round((1+s.up[0])*(1+.2*s.advanced[0])*(100+talentPct('tap'))*(100+campPct('tap'))/100)/100,offlineHours=()=>2+2*s.advanced[3],advanceCost=i=>advancedDefs[i].price*advancedDefs[i].mult**s.advanced[i],canAdvance=i=>s.advanced[i]<5&&level()>=advancedDefs[i].level&&s.cab>=advanceCost(i);
+function buyAdvanced(i){if(!canPlay()||!canAdvance(i))return;s.cab-=advanceCost(i);s.advanced[i]++;save();render();fanfare();showFarm()}
+function showFarm(){modal('Развитие фермы','<div class="farmstats"><div>Капуста за тап<b>'+tapIncome().toLocaleString('ru-RU')+'</b></div><div>Доход / сек.<b>'+Number(passive().toFixed(2)).toLocaleString('ru-RU')+'</b></div><div>Хранение офлайн<b>'+offlineHours()+' ч</b></div><div>Доход вне игры<b>50%</b></div></div><p>Постоянные улучшения · 5 рангов. Пассивный опыт: 10% дохода, не более 1,5 опыта/сек.</p><div id="advancedlist"></div>');$('modal').classList.add('farm-modal');advancedDefs.forEach((d,i)=>{let n=s.advanced[i],c=advanceCost(i),el=document.createElement('div');el.className='devcard paper';el.innerHTML='<img src="assets/'+d.icon+'.webp" alt=""><div><h3>'+d.name+' · '+n+'/5</h3><small>'+d.desc+(level()<d.level?' Доступно с ур. '+d.level+'.':'')+'</small></div><button class="green" '+(!canAdvance(i)?'disabled':'')+'>'+(n===5?'Максимум':level()<d.level?'Ур. '+d.level:currencyValue('cab',c))+'</button>';el.querySelector('button').onclick=()=>buyAdvanced(i);$('advancedlist').append(el)});if(s.offlinePending>0){let b=document.createElement('button');b.className='green';b.textContent='Забрать накопленный урожай';b.onclick=showOffline;$('modal').insertBefore(b,$('modal').lastElementChild)}}
+$('farmopen').onclick=showFarm;
+// A camp is bought once, in order, and only the selected camp grants a bonus.
+function canOpenCamp(i){return Number.isInteger(i)&&i>0&&i<camps.length&&!s.camps.includes(i)&&s.camps.includes(i-1)&&level()>=camps[i].level&&s.coin>=camps[i].price}
+function chooseCamp(i){
+ if(!canPlay()||hitLock||!Number.isInteger(i)||!camps[i]||i===s.activeCamp)return false;
+ const opened=s.camps.includes(i);
+ if(!opened&&!canOpenCamp(i))return false;
+ if(!away)settleActive(Date.now());
+ if(!opened){s.coin-=camps[i].price;s.camps.push(i)}
+ s.activeCamp=i;save();render();syncSoundscape();showCamps();if(!opened)fanfare();message((opened?'Выбран лагерь: ':'Освоена локация: ')+camp().name);return true;
+}
+function showCamps(){
+ modal('Локации','<p>Осваивай территории. Бонус активного лагеря действует вместе со способностью героя.</p><div id="camp-list" class="camp-list"></div>');
+ $('modal').classList.add('camp-modal');
+ const list=$('camp-list');
+ camps.forEach((d,i)=>{
+   const opened=s.camps.includes(i),active=s.activeCamp===i,ready=canOpenCamp(i);
+   const item=document.createElement('article');item.className='camp-card paper'+(active?' camp-active':'');
+   item.innerHTML='<img class="camp-art" src="'+d.image+'" alt=""><div class="camp-detail"><h3>'+d.name+'</h3><small>'+d.desc+'</small><small class="camp-requirement">'+(active?'Активная локация':opened?'Освоено':(!s.camps.includes(i-1)?'Сначала освой предыдущую · ':'')+'Ур. '+d.level+' · '+fmt(d.price)+' монет')+'</small></div><button class="green" type="button" '+(active||(!opened&&!ready)?'disabled':'')+'>'+(active?'Выбрано':opened?'Выбрать':ready?'Освоить · '+currencyValue('coin',d.price):'Закрыто')+'</button>';
+   item.querySelector('button').onclick=()=>chooseCamp(i);list.append(item);
+ });
+}
+$('campopen').onclick=showCamps;$('campopenexp').onclick=showCamps;
+function accrueOffline(seconds){if(seconds<60)return 0;const credited=Math.max(0,Math.min(Math.floor(seconds),offlineHours()*3600));const earned=Math.floor(passive()*.5*credited);if(earned>0){s.offlinePending+=earned;s.offlineSeconds+=credited}return earned}
+function showOffline(){if(!s.offlinePending)return;modal('С возвращением!','<p>Пока тебя не было, стадо собирало урожай.</p><div class="offline-amount">'+currencyValue('cab',s.offlinePending)+'</div><p class="offline-details">Время начисления: '+clock(s.offlineSeconds*1000)+' · 50% пассивного дохода. Накопленный урожай не даёт опыта. Начисление от 1 минуты. Лимит одного отсутствия: '+offlineHours()+' ч.</p>',[['Забрать урожай',()=>{if(!s.offlinePending)return;let n=s.offlinePending;s.offlinePending=0;s.offlineSeconds=0;s.cab+=n;save();render();close();fanfare();message('Урожай: +'+fmt(n)+' капусты')}]]);}
+// Wall-clock settlement: no duplicate active/background income; old saves have no retroactive payout.
+let last=Date.now(),away=document.hidden;
+let ownsProgress=false,writerRequest=null,releaseWriter=null;
+let pageLeaving=false,retryWriterAt=0,sessionOnly=false,booted=false;
+const canPlay=()=>ownsProgress&&!away&&!document.hidden;
+const waitingNotice='Игра открыта в другой вкладке.';
+const storageNotice='Сбой сохранения. Игра повторит запись.';
+
+function save(quiet=false){
+ if(!ownsProgress)return false;
+ s.savedAt=Date.now();
+ if(PikabuProgress.active())return PikabuProgress.save(s,quiet);
+ if(sessionOnly)return true;
+ try {
+  writeProgress(localStorage,s);
+  if(saveNotice===storageNotice)setSaveNotice('');
+  return true;
+ } catch {
+  setSaveNotice(storageNotice);
+  return false;
+ }
+}
+
+function viewStoredProgress(){
+ try {
+  s=readCurrent().state;
+  render();
+ } catch {
+  setSaveNotice('Хранилище прогресса недоступно.');
+ }
+}
+
+function readCurrent(){
+ return PikabuProgress.active()?PikabuProgress.load(catalog):sessionOnly?{state:s,recovered:false}:readProgress(localStorage,catalog);
+}
+function startWriter(){
+ let loaded;
+ try { loaded=readCurrent(); }
+ catch {
+  retryWriterAt=Date.now()+1000;
+  setSaveNotice(PikabuProgress.active()?'Не удалось безопасно прочитать облачный прогресс. Перезагрузи игру.':'Хранилище прогресса недоступно.');
+  PikabuProgress.started();
+  return false;
+ }
+ ownsProgress=true;
+ away=false;s=loaded.state;
+ const now=Date.now();
+ clearTimeout(statusTimer);
+ setStatus(camp().name+' · готов к игре');
+ setSaveNotice(sessionOnly?'Этот браузер не сохраняет игру. Прогресс до закрытия страницы.':'');
+ accrueOffline(Math.max(0,(now-s.savedAt)/1000));
+ recoverEnergy(now);last=now;
+ save();syncInteraction();render();
+ if(loaded.recovered)message('Данные сохранения восстановлены.',5000);
+ if(s.offlinePending)showOffline();
+ PikabuProgress.started();
+ return true;
+}
+function requestProgress(){
+ if(!booted||pageLeaving||document.hidden||writerRequest||ownsProgress||Date.now()<retryWriterAt)return;
+ if(!navigator.locks){
+  sessionOnly=!PikabuProgress.active();
+  startWriter();
+  return;
+ }
+ const request=new AbortController();
+ writerRequest=request;
+ setSaveNotice('Открываем сохранение…');
+ const waitTimer=setTimeout(()=>{if(writerRequest===request&&!ownsProgress)setSaveNotice(waitingNotice);},800);
+ navigator.locks.request(progressLockName,{signal:request.signal},()=>{
+  clearTimeout(waitTimer);
+  if(writerRequest!==request||pageLeaving||document.hidden)return;
+  if(!startWriter())return;
+  return new Promise(resolve=>{releaseWriter=resolve});
+ }).catch(error=>{
+  if(!ownsProgress&&['SecurityError','NotSupportedError'].includes(error.name)){sessionOnly=!PikabuProgress.active();startWriter();return;}
+  if(error.name!=='AbortError'){
+   if(writerRequest===request&&ownsProgress)yieldProgress();
+   retryWriterAt=Date.now()+1000;
+   setSaveNotice('Безопасное сохранение недоступно.');
+  }
+ }).finally(()=>{
+  clearTimeout(waitTimer);
+  if(writerRequest===request)writerRequest=null;
+ });
+}
+
+function yieldProgress(){
+ const request=writerRequest;
+ writerRequest=null;
+ if(!ownsProgress){
+  request?.abort();
+  return;
+ }
+ // Stop accepting input before the browser grants the lock to the next tab.
+ ownsProgress=false;
+ close(false);
+ syncInteraction();
+ setSaveNotice(waitingNotice);
+ releaseWriter?.();
+ releaseWriter=null;
+}
+function recoverEnergy(now){if(s.energy<cap()&&now-s.regen>=30000){let n=Math.floor((now-s.regen)/30000);s.energy=Math.min(cap(),s.energy+n);s.regen+=n*30000}if(s.energy>=cap())s.regen=now}
+function settleActive(now){let seconds=Math.max(0,Math.floor((now-last)/1000));if(!seconds)return;last+=seconds*1000;let earned=passive()*seconds;s.cab=Math.round((s.cab+earned)*100)/100;s.xp=Math.round((s.xp+passiveXP()*seconds)*100)/100;recoverEnergy(now);save(true)}
+function settleAway(now){let seconds=Math.max(0,Math.floor((now-last)/1000));accrueOffline(seconds);last=now;recoverEnergy(now);save()}
+setStatus(camp().name+' · готов к игре');
+syncInteraction();
+PikabuProgress.start(text=>{cloudNotice=text;paintStatus()}).finally(()=>{
+ booted=true;
+ viewStoredProgress();requestProgress();
+});
+window.addEventListener('storage',event=>{
+ if(booted&&!PikabuProgress.active()&&!sessionOnly&&!ownsProgress&&(event.key===progressKey||event.key===null))viewStoredProgress();
+});
+document.addEventListener('visibilitychange',()=>{
+ const now=Date.now();
+ if(document.hidden){
+  if(ownsProgress&&!away){
+   settleActive(now);
+   last=now;
+   away=true;
+   if(save()&&!sessionOnly&&navigator.locks)yieldProgress();
+   else syncInteraction();
+  }else if(!ownsProgress)yieldProgress();
+  return;
+ }
+ if(ownsProgress&&away){
+  settleAway(now);
+  away=false;
+  syncInteraction();
+  render();
+  if(s.offlinePending&&!modalIsOpen())showOffline();
+ }else requestProgress();
+});
+window.addEventListener('pagehide',()=>{
+ pageLeaving=true;
+ if(ownsProgress){
+  if(!away)settleActive(Date.now());
+  save();
+ }
+ yieldProgress();
+});
+window.addEventListener('pageshow',()=>{
+ pageLeaving=false;
+ requestProgress();
+});
+setInterval(()=>{
+ if(!ownsProgress){requestProgress();return}
+ if(away)return;
+ const now=Date.now();
+ if(now-last>15000){
+  settleAway(now);
+  if(s.offlinePending&&!modalIsOpen())showOffline();
+ }else settleActive(now);
+ render();
+},250);
+</script></body></html>
