@@ -53,5 +53,21 @@ const PikabuProgress=(()=>{
   await Promise.race([Promise.all(images.map(x=>x.decode?.().catch(()=>{}))),new Promise(resolve=>setTimeout(resolve,2400))]);
   try {sdk.gameStarted();}catch {}
  }
- return {start,load,save,started,active:()=>!!sdk,canWrite:()=>!conflict};
+ const rewardSupported=()=>!!sdk&&ready&&!conflict&&sdk.ads?.rewarded?.isSupported===true;
+ async function within(promise,ms){
+  let t;
+  try{return await Promise.race([promise,new Promise(resolve=>{t=setTimeout(()=>resolve(null),ms);})]);}
+  finally{clearTimeout(t);}
+ }
+ async function viewReward(){
+  if(!rewardSupported())return 'unavailable';
+  const ad=sdk.ads.rewarded;
+  try {
+   if(await within(ad.canShow(),3500)!==true||document.hidden||conflict)return 'unavailable';
+   const result=await within(ad.show(),75000);
+   if(result?.rendered!==true)return 'unavailable';
+   return result.reward===true?'earned':'closed';
+  }catch{return 'unavailable';}
+ }
+ return {start,load,save,started,active:()=>!!sdk,canWrite:()=>!conflict,rewardSupported,viewReward};
 })();

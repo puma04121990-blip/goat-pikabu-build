@@ -115,7 +115,7 @@ html{color-scheme:only light}
  .trail-wide:not([hidden]){display:grid;grid-template-columns:52px minmax(0,1fr) max-content;gap:12px;align-items:center;margin-top:8px;padding:12px;background:linear-gradient(115deg,#ffe9ac,#e9bd73)}
  .trail-wide img{width:48px;height:48px;object-fit:contain}.trail-wide h2{margin:3px 0;font-size:17px}.trail-wide small{font-size:9px;letter-spacing:.08em;color:#79522c}.trail-wide p{margin:3px 0;line-height:1.35;font-size:12px}.trail-wide .green{margin:0;padding:7px;min-height:40px}
 }
-</style></head><body><main id="app"><header class="top"><button class="resource" data-currency="cab"><img src="assets/cabbage.webp" alt="Капуста"><b id="cab">0</b></button><button class="resource" data-currency="coin"><img src="assets/coin.webp" alt="Монеты"><b id="coin">0</b></button><button class="resource" data-currency="gem"><img src="assets/gem.webp" alt="Кристаллы"><b id="gem">0</b></button><button class="gear" id="settings" aria-label="Настройки"><img src="assets/gear.webp" alt=""></button></header>
+.exp-claim-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}.exp-claim-actions button{margin:0;min-height:36px;padding:5px 10px}.reward-video{border:1px solid #dfa86a;background:#654022;color:#ffdf9a;border-radius:8px}.reward-video:focus-visible{outline:2px solid #fff3a7}.reward-video[hidden],#exp-ad-status[hidden]{display:none}#exp-ad-status{color:#ffe0a2;font-size:12px;margin:6px 0 0}</style></head><body><main id="app"><header class="top"><button class="resource" data-currency="cab"><img src="assets/cabbage.webp" alt="Капуста"><b id="cab">0</b></button><button class="resource" data-currency="coin"><img src="assets/coin.webp" alt="Монеты"><b id="coin">0</b></button><button class="resource" data-currency="gem"><img src="assets/gem.webp" alt="Кристаллы"><b id="gem">0</b></button><button class="gear" id="settings" aria-label="Настройки"><img src="assets/gear.webp" alt=""></button></header>
 <section class="view active" id="home"><div class="hero" id="hero"><img class="logo" src="assets/logo.webp" alt="Эволюция козла"><button class="tag" id="campopen" aria-label="Выбрать локацию" type="button">Горный луг ›</button><div class="sidebuttons left"><button class="tile" id="gift"><img src="assets/gift_clean.webp" alt=""><span>Подарок <b id="giftlabel">05:00</b></span></button><button class="tile" id="quests"><img src="assets/task_clean.webp" alt=""><span>Задания</span><b class="taskbadge" id="taskbadge" hidden>0</b></button></div><div class="sidebuttons right"><button class="tile" data-nav="exp"><img src="assets/exp_clean.webp" alt=""><span>Экспедиции</span></button><button class="tile" data-nav="album"><img src="assets/album_clean.webp" alt=""><span>Коллекция</span></button></div><img class="goat" id="goat" role="button" tabindex="0" src="assets/goat0.webp" alt="Козёл: собрать капусту"><span class="hint">Собрать капусту</span><button id="ramlaunch" class="ramlaunch" aria-label="Боднуть"><img src="assets/ram_main.webp" alt="Боднуть!"><span class="ram-state" id="ramstate" hidden></span></button></div><div class="livepanel"><div id="energylive" class="livestat"></div><button id="explive" class="livestat" type="button" aria-label="Тропа горца"></button></div><div class="progress paper"><img src="assets/evo_icon.webp" alt=""><div><div class="progtop"><b id="rank" role="button" tabindex="0" title="Открыть альбом и эволюции">Упрямый козёл · Ур. 1</b><span id="next-evo"></span></div><div class="bar"><i id="xpbar"></i><b id="xptext">0 / 100</b></div><div class="income-summary" aria-label="Текущий доход капусты"><span>За нажатие <b id="tapstat">1,1</b></span><span>В секунду <b id="passivestat">0</b></span></div></div></div><div class="upgrades"><div class="section-title"><img src="assets/up_header.webp" alt="Улучшения"><button class="farm-open wood" id="farmopen"><img src="assets/passive_icon.webp" alt="">Развитие фермы<span id="farmready"></span><span class="farmarrow">›</span></button></div><div id="up0" class="up paper"><img src="assets/click_icon.webp" alt=""><div><strong>Сила сбора</strong><small id="u0"></small></div><button class="price" data-up="0"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/ram_icon.webp" alt=""><div><strong>Сила бодания</strong><small id="u1"></small></div><button class="price" data-up="1"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/energy_icon.webp" alt=""><div><strong>Запас энергии</strong><small id="u2"></small></div><button class="price" data-up="2"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/passive_icon.webp" alt=""><div><strong>Пассивный доход</strong><small id="u3"></small></div><button class="price" data-up="3"><img src="assets/cabbage.webp" alt=""><b></b></button></div><article id="trailwide" class="trail-wide paper"><img src="assets/task_clean.webp" alt=""><div><small>ПУТЬ К ПЕРВОЙ ЭВОЛЮЦИИ</small><h2 id="trailwide-title"></h2><p id="trailwide-copy"></p></div><button id="trailwide-open" type="button" class="green">К заданию</button></article></div></section>
 <section class="view ramview" id="ram"><div class="heading"><img src="assets/ram_header.webp" alt="Бодание — мини-игра"></div><div class="raminfo paper">Нажми «Боднуть», когда указатель в золотой рамке. Одно бодание тратит 1 энергию.</div><div class="arena" id="arena"><img class="fighter" id="fighter" src="assets/goat1.webp" alt="Козёл готовится ударить"><img class="barrel" id="barrel" src="assets/barrel_v07.webp" alt="Бочка"></div><div class="ramcontrols wood"><h3>Точность удара · <span id="aimlabel">Прицелься!</span></h3><div class="meter"><span class="aimtarget" aria-hidden="true"></span><i class="needle" id="needle"></i></div><div class="hitrow"><div class="paper">Энергия<br><b id="ramenergy">5/5</b><small id="ramregen"></small></div><button id="hit" aria-label="Боднуть сейчас"><img src="assets/hit_button.webp" alt="Боднуть!"></button><div class="paper">Награда<br><b id="ramreward">до 60</b><img class="ram-currency" src="assets/cabbage.webp" alt="капусты"></div></div><button class="close" id="backram">Вернуться</button></div></section>
 <section class="view" id="exp"><div class="content"><div class="heading"><img src="assets/exp_header.webp" alt="Экспедиции"></div><div class="paper" style="padding:7px"><div class="expintro">Выбери маршрут. Награда фиксируется при отправке.</div><button class="camp-link wood" id="campopenexp" type="button">Локации · лагеря ›</button><div id="routemode" class="route-mode"></div><img class="route-map" src="assets/route_map.webp" alt="Карта горных маршрутов"><div class="routes" id="routes"></div></div><div class="current wood"><h3>Текущая экспедиция</h3><div id="current"></div></div><div class="development" id="expdev"></div><div class="expnote" id="expnote">В пути можно собирать капусту и покупать улучшения. Отправленный козёл не может бодаться до возвращения. Можно выбрать другого героя.</div></div></section>
@@ -251,7 +251,7 @@ function modal(title,body,actions=[]){
  });
 }
 function close(restore=true){
- if(!modalIsOpen())return;
+ if(!modalIsOpen()||adBusy)return;
  $('overlay').classList.remove('open');
  syncInteraction();
  if(restore&&canPlay()){
@@ -352,6 +352,64 @@ function showTrail(){
 $('explive').onclick=showTrail;$('trailwide-open').onclick=showTrail;
 function showSettings(){modal('Настройки','<p>Управление звуком и сохранённым прогрессом.</p>',[['Накопленный урожай: '+fmt(s.offlinePending),()=>{if(s.offlinePending)showOffline();else message('Нет накопленного урожая')}],['Звуки игры: '+(s.sound?'вкл.':'выкл.'),()=>{s.sound=!s.sound;save();syncSoundscape();if(s.sound)soundscape.activate();showSettings()}],['Сбросить прогресс',()=>modal('Сбросить прогресс?','<p>Все накопления будут удалены.</p>',[['Подтвердить сброс',()=>{s=freshProgress();last=Date.now();save();close();navigate('home');message('Игра начата заново')} ]])]]);}
 $('settings').onclick=showSettings;
+const energyAdKey='goat-pikabu-energy-ad-used';
+let energyVideoUsed=false, expeditionAdMessage='', adEpoch=0;
+try{energyVideoUsed=sessionStorage.getItem(energyAdKey)==='1';}catch{}
+const adMessage=outcome=>outcome==='closed'?'Ролик закрыт без бонуса.':'Видео сейчас недоступно.';
+async function rewardVideo(onEarned){
+ if(!canPlay()||!PikabuProgress.rewardSupported())return 'unavailable';
+ const epoch=++adEpoch,now=Date.now();settleActive(now);last=now;
+ adBusy=true;
+ $('overlay').inert=true;
+ syncInteraction();
+ // The regular writer lock stays held during the ad; reward and normal claim cannot race.
+ let outcome;
+ try{outcome=await PikabuProgress.viewReward();}
+ finally{
+  if(epoch===adEpoch){last=Date.now();adBusy=false;$('overlay').inert=false;syncInteraction();}
+ }
+ if(epoch!==adEpoch)return 'unavailable';
+ if(outcome==='earned'&&ownsProgress&&!pageLeaving){
+  if(!onEarned())return 'unavailable';
+ }
+ if(document.hidden&&ownsProgress){
+  away=true;
+  if(save()&&!sessionOnly&&navigator.locks)yieldProgress();
+  else syncInteraction();
+ }
+ return outcome;
+}
+function showEnergy(feedback=""){
+ const offer=!energyVideoUsed&&PikabuProgress.rewardSupported();
+ const rest='<p>Следующая единица энергии бесплатно через <b>'+clock(regenLeft()).slice(3)+'</b>.</p>';
+ const note=feedback?'<p role="status">'+feedback+'</p>':"";
+ const actions=offer?[['Посмотреть видео · +2 энергии',async()=>{
+  if(energyVideoUsed)return;const outcome=await rewardVideo(()=>{
+   if(energyVideoUsed)return false;
+   energyVideoUsed=true;try{sessionStorage.setItem(energyAdKey,'1');}catch{}
+   s.energy=Math.min(cap(),s.energy+2);s.regen=Date.now();save();return true;
+  });
+  if(!canPlay())return;
+  if(outcome==='earned'){close();render();message('За видео: +2 энергии');openRam();}
+  else showEnergy(adMessage(outcome));
+ }]]:[];
+ modal('Нет энергии',rest+(offer?'<p>Видео по желанию. Бонус доступен один раз за сессию.</p>':'')+note,actions);
+}
+function claimExpedition(trip,multiplier=1){
+ if(!ownsProgress||!trip||s.exp!==trip||Date.now()<trip.end)return false;
+ dayCheck();
+ let [a,b,g]=trip.reward||routeData[trip.i].reward;
+ const xp=Number.isFinite(trip.xp)&&trip.xp>=0?trip.xp:a;
+ a*=multiplier;
+ s.exp=null;s.expDone++;s.trailRoutes=Math.min(99,s.trailRoutes+1);s.coin+=b;s.gem+=g;
+ expeditionAdMessage='';add(a,xp);
+ message('Экспедиция: +'+fmt(a)+' капусты, +'+fmt(b)+' монет'+(g?', +'+fmt(g)+' крист.':''));
+ if(canPlay()){
+  fly($('current'));fanfare();
+  modal('Экспедиция завершена!','<p>'+(multiplier===2?'За видео удвоена только капуста.':'Козёл вернулся с добычей!')+'</p><div class="reward-summary">'+rewardHtml([a,b,g])+'</div>');
+ }
+ return true;
+}
 function openRam(){
  if(!canPlay())return;
  if(ramBusy()){
@@ -360,7 +418,7 @@ function openRam(){
    for(const i of others){let button=document.createElement('button');button.className='green';button.textContent=forms[i].name;button.onclick=()=>{if(!s.forms.includes(i)||i===expHero()&&s.exp&&Date.now()<s.exp.end)return;selectForm(i,false);openRam()};$('ramchoices').append(button)}
    return;
  }
- if(!s.energy){modal('Нет энергии','<p>Следующая единица энергии через '+clock(regenLeft())+'. Улучшение «Запас энергии» увеличивает вместимость.</p>');return}
+ if(!s.energy){showEnergy();return}
  close();navigate('ram');
 }
 $('ramlaunch').onclick=openRam;$('backram').onclick=()=>navigate('home');function loop(t){if(view!=='ram')return;if(!hitLock&&canPlay()&&!modalIsOpen()){aim=(1-Math.cos((t-aimStart)*Math.PI*2/1900))/2;$('needle').style.left=(100*aim)+'%';$('aimlabel').textContent=aim>=.4&&aim<=.6?'Точно!':'Прицелься!'}raf=requestAnimationFrame(loop)}
@@ -416,7 +474,23 @@ function renderExp(){let mode=$('routemode');mode.textContent='Маршруты 
  const hero=s.activeForm,reward=routeReward(i),xp=routeBaseReward(i)[0],gear=s.expGear;
  modal('Маршрут «'+v.name+'»','<p>'+forms[hero].name+' отправится на '+v.min+' мин. Пока он в пути, сбор капусты доступен, но для бодания нужен другой козёл.</p><div class="reward-summary">'+rewardHtml(reward)+'</div>',[['В путь',()=>{
  if(s.exp||hitLock)return;const start=Date.now();s.exp={i,start,end:start+duration(i),fast:false,reward,xp,gear,hero};save();close();render();message('Козёл отправился: '+v.name);
- }]])};r.append(d)})}Array.from(r.children).forEach((d,i)=>{d.querySelector('h3').textContent=routeData[i].min+' мин.';d.querySelector('button').disabled=!!s.exp;let loot=d.querySelector('.loot'),r=routeReward(i),sig=r.join('/');if(loot.dataset.reward!==sig){loot.dataset.reward=sig;loot.innerHTML=rewardHtml(r)}});renderExpDev();let c=$('current');if(!s.exp){c.innerHTML='<p>Выбери один из трёх маршрутов.</p>';return}let v=routeData[s.exp.i],remaining=s.exp.end-Date.now(),pct=100*Math.min(1,Math.max(0,(Date.now()-s.exp.start)/(s.exp.end-s.exp.start)));if(!c.querySelector('#expclock'))c.innerHTML='<p id="expname"></p><div class="snapshot" id="expreward"></div><div class="bar"><i id="expbar"></i><b id="expclock"></b></div><button class="green" id="claim">Забрать награду</button>'; $('expname').textContent=v.name+' · '+forms[expHero()].name+' · '+(remaining<=0?'вернулся':'в пути')+((s.exp.fast??(s.exp.end-s.exp.start<60000))?' · тестовая':'');let rr=s.exp.reward||v.reward,rs=rr.join('/');if($('expreward').dataset.reward!==rs){$('expreward').dataset.reward=rs;$('expreward').innerHTML='Награда: '+rewardHtml(rr)}$('expbar').style.width=pct+'%';$('expclock').textContent=clock(remaining);$('claim').disabled=remaining>0;$('claim').onclick=()=>{if(!canPlay()||modalIsOpen()||!s.exp||Date.now()<s.exp.end)return;dayCheck();let [a,b,g]=s.exp.reward||routeData[s.exp.i].reward,xp=Number.isFinite(s.exp.xp)&&s.exp.xp>=0?s.exp.xp:a;s.exp=null;s.expDone++;s.trailRoutes=Math.min(99,s.trailRoutes+1);s.coin+=b;s.gem+=g;add(a,xp);message('Экспедиция: +'+a+' капусты, +'+b+' монет'+(g?', +'+g+' крист.':''));fly($('current'));save();fanfare();modal('Экспедиция завершена!','<p>Козёл вернулся с добычей!</p><div class="reward-summary">'+rewardHtml([a,b,g])+'</div>')}}
+ }]])};r.append(d)})}Array.from(r.children).forEach((d,i)=>{d.querySelector('h3').textContent=routeData[i].min+' мин.';d.querySelector('button').disabled=!!s.exp;let loot=d.querySelector('.loot'),r=routeReward(i),sig=r.join('/');if(loot.dataset.reward!==sig){loot.dataset.reward=sig;loot.innerHTML=rewardHtml(r)}});renderExpDev();let c=$('current');if(!s.exp){c.innerHTML='<p>Выбери один из трёх маршрутов.</p>';return}let v=routeData[s.exp.i],remaining=s.exp.end-Date.now(),pct=100*Math.min(1,Math.max(0,(Date.now()-s.exp.start)/(s.exp.end-s.exp.start)));if(!c.querySelector('#expclock'))c.innerHTML='<p id="expname"></p><div class="snapshot" id="expreward"></div><div class="bar"><i id="expbar"></i><b id="expclock"></b></div><div class="exp-claim-actions"><button class="green" id="claim">Забрать награду</button><button type="button" class="reward-video" id="claim-video" hidden></button></div><p id="exp-ad-status" role="status" hidden></p>'; $('expname').textContent=v.name+' · '+forms[expHero()].name+' · '+(remaining<=0?'вернулся':'в пути')+((s.exp.fast??(s.exp.end-s.exp.start<60000))?' · тестовая':'');let rr=s.exp.reward||v.reward,rs=rr.join('/');if($('expreward').dataset.reward!==rs){$('expreward').dataset.reward=rs;$('expreward').innerHTML='Награда: '+rewardHtml(rr)}$('expbar').style.width=pct+'%';$('expclock').textContent=clock(remaining);const claim=$('claim'),video=$('claim-video'),feedback=$('exp-ad-status');
+ claim.disabled=remaining>0||adBusy;
+ video.hidden=remaining>0||!PikabuProgress.rewardSupported();video.disabled=adBusy;
+ const label='Видео · '+fmt(rr[0]*2)+' капусты';
+ if(video.textContent!==label)video.textContent=label;
+ if(feedback.textContent!==expeditionAdMessage)feedback.textContent=expeditionAdMessage;
+ feedback.hidden=!expeditionAdMessage;
+ claim.onclick=()=>{if(canPlay()&&!modalIsOpen())claimExpedition(s.exp);};
+ video.onclick=async()=>{
+  const trip=s.exp;
+  if(!canPlay()||modalIsOpen()||!trip||Date.now()<trip.end)return;
+  expeditionAdMessage='';
+  const outcome=await rewardVideo(()=>claimExpedition(trip,2));
+  if(outcome!=='earned'&&s.exp===trip){expeditionAdMessage=adMessage(outcome)+' Обычная награда доступна.';render();}
+ };
+}
+
 document.querySelectorAll('[data-currency]').forEach(b=>b.onclick=()=>{let kind=b.dataset.currency;const info={cab:['Капуста','Основной ресурс. Тратится на основные улучшения и развитие фермы.'],coin:['Монеты','Награда за экспедиции. Тратятся на места в стаде, обучение козлов и открытие лагерей.'],gem:['Кристаллы','Редкая награда за экспедиции. Улучшает походное снаряжение: до +50% капусты и монет за новые маршруты.']};modal(info[kind][0],'<p>Баланс: '+fmt(s[kind])+'</p><p>'+info[kind][1]+'</p>')});
 const currencyIcon=(kind)=>'<img src="assets/'+({cab:'cabbage',coin:'coin',gem:'gem'}[kind])+'.webp" alt="">';
 const currencyValue=(kind,n)=>currencyIcon(kind)+fmt(n);
@@ -471,8 +545,8 @@ function showOffline(){if(!s.offlinePending)return;modal('С возвращен�
 // Wall-clock settlement: no duplicate active/background income; old saves have no retroactive payout.
 let last=Date.now(),away=document.hidden;
 let ownsProgress=false,writerRequest=null,releaseWriter=null;
-let pageLeaving=false,retryWriterAt=0,sessionOnly=false,booted=false;
-const canPlay=()=>ownsProgress&&!away&&!document.hidden;
+let pageLeaving=false,retryWriterAt=0,sessionOnly=false,booted=false,adBusy=false;
+const canPlay=()=>ownsProgress&&!away&&!document.hidden&&!adBusy;
 const waitingNotice='Игра открыта в другой вкладке.';
 const storageNotice='Сбой сохранения. Игра повторит запись.';
 
@@ -583,6 +657,7 @@ window.addEventListener('storage',event=>{
  if(booted&&!PikabuProgress.active()&&!sessionOnly&&!ownsProgress&&(event.key===progressKey||event.key===null))viewStoredProgress();
 });
 document.addEventListener('visibilitychange',()=>{
+ if(adBusy)return; // The current ad owns this transition until its result is settled.
  const now=Date.now();
  if(document.hidden){
   if(ownsProgress&&!away){
@@ -604,6 +679,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{
  pageLeaving=true;
+ if(adBusy){adEpoch++;last=Date.now();adBusy=false;$('overlay').inert=false;}
  if(ownsProgress){
   if(!away)settleActive(Date.now());
   save();
@@ -616,7 +692,7 @@ window.addEventListener('pageshow',()=>{
 });
 setInterval(()=>{
  if(!ownsProgress){requestProgress();return}
- if(away)return;
+ if(away||adBusy)return;
  const now=Date.now();
  if(now-last>15000){
   settleAway(now);
