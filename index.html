@@ -116,16 +116,21 @@ html{color-scheme:only light}
  .trail-wide img{width:48px;height:48px;object-fit:contain}.trail-wide h2{margin:3px 0;font-size:17px}.trail-wide small{font-size:9px;letter-spacing:.08em;color:#79522c}.trail-wide p{margin:3px 0;line-height:1.35;font-size:12px}.trail-wide .green{margin:0;padding:7px;min-height:40px}
 }
 .exp-claim-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}.exp-claim-actions button{margin:0;min-height:36px;padding:5px 10px}.reward-video{border:1px solid #dfa86a;background:#654022;color:#ffdf9a;border-radius:8px}.reward-video:focus-visible{outline:2px solid #fff3a7}.reward-video[hidden],#exp-ad-status[hidden],#exp-ad-explain[hidden]{display:none}#exp-ad-explain{color:#fff0d4;font-size:12px;line-height:1.35;margin:5px 0 0}#exp-ad-status{color:#ffe0a2;font-size:12px;margin:6px 0 0}
-.farm-card{display:grid;width:100%;grid-template-columns:34px minmax(0,1fr) max-content auto;gap:7px;align-items:center;text-align:left;min-height:54px;margin:6px 0 2px;padding:5px 8px;flex:none;color:#332710;border-color:#a48b43;background:linear-gradient(112deg,#f9e3aa,#e0d098);cursor:pointer}
-.farm-card>img{width:32px;height:32px;object-fit:contain}.farm-card-copy{min-width:0}.farm-card-copy strong,.farm-card-copy small{display:block;line-height:1.15}.farm-card-copy strong{font-size:clamp(12px,2.1cqh,17px)}.farm-card-copy small{font-size:clamp(10px,1.65cqh,13px);margin-top:3px}.farm-card-tail{font-size:clamp(9px,1.6cqh,12px);background:#f8edc4;border-radius:6px;padding:4px 5px;text-align:center;max-width:89px}.farm-card[data-ready=true] .farm-card-tail{color:#284b15;background:#e6edb8}.farm-card-arrow{font-size:22px;color:#68451b}.farm-card:focus-visible{outline:2px solid #fff3a7;outline-offset:1px}
+.upgrade-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;position:sticky;top:0;z-index:2;flex:none;padding:3px 0;background:#593820}
+.upgrade-tabs button{min-width:0;min-height:44px;padding:4px 5px;text-align:center;font-size:clamp(12px,2.4cqh,17px);line-height:1.15;background:linear-gradient(#85542c,#583219);border:1px solid #bd8b51;border-radius:10px;color:#ffebc5;box-shadow:inset 0 1px 2px #e6b87855}
+.upgrade-tabs [aria-selected=true]{color:#fff4d8;border-color:#ffe391;background:linear-gradient(#b07136,#6c3e1f);box-shadow:inset 0 0 0 1px #ffd48366,0 1px 3px #312012}
+.upgrade-tabs small{display:block;color:#ffdf9a;font-size:10px;margin-top:2px}
+.upgrade-tabs #farmopen[data-ready=true] small{color:#e4faad}
+.upgrade-panel{flex:none;min-width:0}.upgrade-panel:not([hidden]){display:grid;gap:4px}
+.farm-inline{color:#422c16;padding:7px}.farm-inline p{margin:4px 0}.farm-inline .farmstats{margin:5px 0}
+#exp-speed-explain{color:#fff0d4;font-size:12px;line-height:1.35;margin:5px 0 0}.exp-claim-actions #claim[hidden],#exp-speed-explain[hidden],#farm-harvest[hidden]{display:none}.exp-claim-actions #speed-video{width:100%;font-weight:800}
 @media (max-aspect-ratio: 159/100){
  #home.active{overflow:auto;overscroll-behavior:contain}
  #hero{min-height:270px}
  .livepanel,.progress,.upgrades{flex:none}
 }
-@media (max-width:359px){.farm-card{grid-template-columns:27px minmax(0,1fr) max-content auto;gap:5px}.farm-card>img{width:26px;height:26px}}
 </style></head><body><main id="app"><header class="top"><button class="resource" data-currency="cab"><img src="assets/cabbage.webp" alt="Капуста"><b id="cab">0</b></button><button class="resource" data-currency="coin"><img src="assets/coin.webp" alt="Монеты"><b id="coin">0</b></button><button class="resource" data-currency="gem"><img src="assets/gem.webp" alt="Кристаллы"><b id="gem">0</b></button><button class="gear" id="settings" aria-label="Настройки"><img src="assets/gear.webp" alt=""></button></header>
-<section class="view active" id="home"><div class="hero" id="hero"><img class="logo" src="assets/logo.webp" alt="Эволюция козла"><button class="tag" id="campopen" aria-label="Выбрать локацию" type="button">Горный луг ›</button><div class="sidebuttons left"><button class="tile" id="gift"><img src="assets/gift_clean.webp" alt=""><span>Подарок <b id="giftlabel">05:00</b></span></button><button class="tile" id="quests"><img src="assets/task_clean.webp" alt=""><span>Задания</span><b class="taskbadge" id="taskbadge" hidden>0</b></button></div><div class="sidebuttons right"><button class="tile" data-nav="exp"><img src="assets/exp_clean.webp" alt=""><span>Экспедиции</span></button><button class="tile" data-nav="album"><img src="assets/album_clean.webp" alt=""><span>Коллекция</span></button></div><img class="goat" id="goat" role="button" tabindex="0" src="assets/goat0.webp" alt="Козёл: собрать капусту"><span class="hint">Собрать капусту</span><button id="ramlaunch" class="ramlaunch" aria-label="Боднуть"><img src="assets/ram_main.webp" alt="Боднуть!"><span class="ram-state" id="ramstate" hidden></span></button></div><div class="livepanel"><div id="energylive" class="livestat"></div><button id="explive" class="livestat" type="button" aria-label="Тропа горца"></button></div><div class="progress paper"><img src="assets/evo_icon.webp" alt=""><div><div class="progtop"><b id="rank" role="button" tabindex="0" title="Открыть альбом и эволюции">Упрямый козёл · Ур. 1</b><span id="next-evo"></span></div><div class="bar"><i id="xpbar"></i><b id="xptext">0 / 100</b></div><div class="income-summary" aria-label="Текущий доход капусты"><span>За нажатие <b id="tapstat">1,1</b></span><span>В секунду <b id="passivestat">0</b></span></div></div></div><div class="upgrades"><div class="section-title"><img src="assets/up_header.webp" alt="Улучшения"></div><div id="up0" class="up paper"><img src="assets/click_icon.webp" alt=""><div><strong>Сила сбора</strong><small id="u0"></small></div><button class="price" data-up="0"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/ram_icon.webp" alt=""><div><strong>Сила бодания</strong><small id="u1"></small></div><button class="price" data-up="1"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/energy_icon.webp" alt=""><div><strong>Запас энергии</strong><small id="u2"></small></div><button class="price" data-up="2"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/passive_icon.webp" alt=""><div><strong>Пассивный доход</strong><small id="u3"></small></div><button class="price" data-up="3"><img src="assets/cabbage.webp" alt=""><b></b></button></div><button type="button" class="farm-card paper" id="farmopen" aria-haspopup="dialog"><img src="assets/passive_icon.webp" alt=""><span class="farm-card-copy"><strong>Развитие фермы</strong><small>Постоянные бонусы к сбору, боданию и запасам</small></span><span class="farm-card-tail" id="farmready">С ур. 5</span><span class="farm-card-arrow" aria-hidden="true">›</span></button><article id="trailwide" class="trail-wide paper"><img src="assets/task_clean.webp" alt=""><div><small>ПУТЬ К ПЕРВОЙ ЭВОЛЮЦИИ</small><h2 id="trailwide-title"></h2><p id="trailwide-copy"></p></div><button id="trailwide-open" type="button" class="green">К заданию</button></article></div></section>
+<section class="view active" id="home"><div class="hero" id="hero"><img class="logo" src="assets/logo.webp" alt="Эволюция козла"><button class="tag" id="campopen" aria-label="Выбрать локацию" type="button">Горный луг ›</button><div class="sidebuttons left"><button class="tile" id="gift"><img src="assets/gift_clean.webp" alt=""><span>Подарок <b id="giftlabel">05:00</b></span></button><button class="tile" id="quests"><img src="assets/task_clean.webp" alt=""><span>Задания</span><b class="taskbadge" id="taskbadge" hidden>0</b></button></div><div class="sidebuttons right"><button class="tile" data-nav="exp"><img src="assets/exp_clean.webp" alt=""><span>Экспедиции</span></button><button class="tile" data-nav="album"><img src="assets/album_clean.webp" alt=""><span>Коллекция</span></button></div><img class="goat" id="goat" role="button" tabindex="0" src="assets/goat0.webp" alt="Козёл: собрать капусту"><span class="hint">Собрать капусту</span><button id="ramlaunch" class="ramlaunch" aria-label="Боднуть"><img src="assets/ram_main.webp" alt="Боднуть!"><span class="ram-state" id="ramstate" hidden></span></button></div><div class="livepanel"><div id="energylive" class="livestat"></div><button id="explive" class="livestat" type="button" aria-label="Тропа горца"></button></div><div class="progress paper"><img src="assets/evo_icon.webp" alt=""><div><div class="progtop"><b id="rank" role="button" tabindex="0" title="Открыть альбом и эволюции">Упрямый козёл · Ур. 1</b><span id="next-evo"></span></div><div class="bar"><i id="xpbar"></i><b id="xptext">0 / 100</b></div><div class="income-summary" aria-label="Текущий доход капусты"><span>За нажатие <b id="tapstat">1,1</b></span><span>В секунду <b id="passivestat">0</b></span></div></div></div><div class="upgrades"><div class="upgrade-tabs" role="tablist" aria-label="Прокачка"><button type="button" id="basic-tab" role="tab" aria-selected="true" aria-controls="basic-panel">Улучшения</button><button type="button" id="farmopen" role="tab" aria-selected="false" aria-controls="farm-panel" tabindex="-1">Развитие фермы<small id="farmready" aria-hidden="true">С ур. 5</small></button></div><div class="upgrade-panel" id="basic-panel" role="tabpanel" aria-labelledby="basic-tab"><div id="up0" class="up paper"><img src="assets/click_icon.webp" alt=""><div><strong>Сила сбора</strong><small id="u0"></small></div><button class="price" data-up="0"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/ram_icon.webp" alt=""><div><strong>Сила бодания</strong><small id="u1"></small></div><button class="price" data-up="1"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/energy_icon.webp" alt=""><div><strong>Запас энергии</strong><small id="u2"></small></div><button class="price" data-up="2"><img src="assets/cabbage.webp" alt=""><b></b></button></div><div class="up paper"><img src="assets/passive_icon.webp" alt=""><div><strong>Пассивный доход</strong><small id="u3"></small></div><button class="price" data-up="3"><img src="assets/cabbage.webp" alt=""><b></b></button></div></div><div class="upgrade-panel farm-modal farm-inline paper" id="farm-panel" role="tabpanel" aria-labelledby="farmopen" hidden><p>Постоянные бонусы. Первые открываются на 5-м уровне.</p><div class="farmstats"><div>Капуста за тап<b id="farm-tap"></b></div><div>Доход / сек.<b id="farm-income"></b></div><div>Хранение офлайн<b id="farm-offline"></b></div><div>Доход вне игры<b>50%</b></div></div><div id="advancedlist"></div><button id="farm-harvest" type="button" class="green" hidden>Забрать накопленный урожай</button></div><article id="trailwide" class="trail-wide paper"><img src="assets/task_clean.webp" alt=""><div><small>ПУТЬ К ПЕРВОЙ ЭВОЛЮЦИИ</small><h2 id="trailwide-title"></h2><p id="trailwide-copy"></p></div><button id="trailwide-open" type="button" class="green">К заданию</button></article></div></section>
 <section class="view ramview" id="ram"><div class="heading"><img src="assets/ram_header.webp" alt="Бодание — мини-игра"></div><div class="raminfo paper">Нажми «Боднуть», когда указатель в золотой рамке. Одно бодание тратит 1 энергию.</div><div class="arena" id="arena"><img class="fighter" id="fighter" src="assets/goat1.webp" alt="Козёл готовится ударить"><img class="barrel" id="barrel" src="assets/barrel_v07.webp" alt="Бочка"></div><div class="ramcontrols wood"><h3>Точность удара · <span id="aimlabel">Прицелься!</span></h3><div class="meter"><span class="aimtarget" aria-hidden="true"></span><i class="needle" id="needle"></i></div><div class="hitrow"><div class="paper">Энергия<br><b id="ramenergy">5/5</b><small id="ramregen"></small></div><button id="hit" aria-label="Боднуть сейчас"><img src="assets/hit_button.webp" alt="Боднуть!"></button><div class="paper">Награда<br><b id="ramreward">до 60</b><img class="ram-currency" src="assets/cabbage.webp" alt="капусты"></div></div><button class="close" id="backram">Вернуться</button></div></section>
 <section class="view" id="exp"><div class="content"><div class="heading"><img src="assets/exp_header.webp" alt="Экспедиции"></div><div class="paper" style="padding:7px"><div class="expintro">Выбери маршрут. Награда фиксируется при отправке.</div><button class="camp-link wood" id="campopenexp" type="button">Локации · лагеря ›</button><div id="routemode" class="route-mode"></div><img class="route-map" src="assets/route_map.webp" alt="Карта горных маршрутов"><div class="routes" id="routes"></div></div><div class="current wood"><h3>Текущая экспедиция</h3><div id="current"></div></div><div class="development" id="expdev"></div><div class="expnote" id="expnote">В пути можно собирать капусту и покупать улучшения. Отправленный козёл не может бодаться до возвращения. Можно выбрать другого героя.</div></div></section>
 <section class="view" id="album"><div class="content"><div class="heading"><h2 class="wood">Альбом эволюций</h2></div><div class="paper collectionhead" id="albumsummary"></div><div class="collectiongrid" id="formcards"></div><p class="expnote">Открывай новые формы по порядку. Прежних козлов можно назначить помощниками в стадо.</p></div></section>
@@ -209,7 +214,7 @@ function render(){const l=level(),lo=100*(l-1)**2,hi=100*l*l;$('tapstat').textCo
  b.title=exact+' капусты';
  b.setAttribute('aria-label',b.closest('.up').querySelector('strong').textContent+' · '+b.title);
  b.disabled=s.cab<amount});const farmReady=advancedDefs.some((d,i)=>canAdvance(i)),farmText=l<5?'С ур. 5':farmReady?'Есть улучшение':'Открыть';
- $('farmopen').dataset.ready=String(farmReady);if($('farmready').textContent!==farmText)$('farmready').textContent=farmText;$('giftlabel').textContent=Date.now()>=s.gift?'Забрать подарок':clock(s.gift-Date.now()).slice(3);if(view==='exp')renderExp();}
+ $('farmopen').dataset.ready=String(farmReady);if($('farmready').textContent!==farmText)$('farmready').textContent=farmText;if(!$('farm-panel').hidden)renderFarm();$('giftlabel').textContent=Date.now()>=s.gift?'Забрать подарок':clock(s.gift-Date.now()).slice(3);if(view==='exp')renderExp();}
 function add(n,xp=n){
  s.cab=Math.round((s.cab+n)*100)/100;
  s.xp=Math.round((s.xp+xp)*100)/100;
@@ -363,6 +368,7 @@ $('explive').onclick=showTrail;$('trailwide-open').onclick=showTrail;
 function showSettings(){modal('Настройки','<p>Управление звуком и сохранённым прогрессом.</p>',[['Накопленный урожай: '+fmt(s.offlinePending),()=>{if(s.offlinePending)showOffline();else message('Нет накопленного урожая')}],['Звуки игры: '+(s.sound?'вкл.':'выкл.'),()=>{s.sound=!s.sound;save();syncSoundscape();if(s.sound)soundscape.activate();showSettings()}],['Сбросить прогресс',()=>modal('Сбросить прогресс?','<p>Все накопления будут удалены.</p>',[['Подтвердить сброс',()=>{s=freshProgress();last=Date.now();save();close();navigate('home');message('Игра начата заново')} ]])]]);}
 $('settings').onclick=showSettings;
 const energyAdKey='goat-pikabu-energy-ad-used';
+const expeditionSkipMs=5*60*1000;
 let energyVideoUsed=false, expeditionAdMessage='', adEpoch=0;
 try{energyVideoUsed=sessionStorage.getItem(energyAdKey)==='1';}catch{}
 const adMessage=outcome=>outcome==='closed'?'Ролик закрыт без бонуса.':'Видео сейчас недоступно.';
@@ -483,10 +489,33 @@ $('hit').onclick=()=>{
 function renderExp(){let mode=$('routemode');mode.textContent='Маршруты · 5 / 15 / 30 мин.';mode.classList.remove('test');let r=$('routes');if(!r.children.length){routeData.forEach((v,i)=>{let d=document.createElement('div');d.className='route paper';d.innerHTML=`<h3></h3><img class="land" src="assets/route${i}.webp" alt="${v.name}"><b style="font-size:11px">${v.name}</b><div class="loot"><img src="assets/cabbage.webp" alt="">${v.reward[0]} <img src="assets/coin.webp" alt="">${v.reward[1]} ${v.reward[2]?'<img src="assets/gem.webp" alt="">'+v.reward[2]:''}</div><button class="green">Отправить</button>`;d.querySelector('button').onclick=()=>{if(!canPlay()||modalIsOpen()||s.exp||hitLock)return;
  const hero=s.activeForm,reward=routeReward(i),xp=routeBaseReward(i)[0],gear=s.expGear;
  modal('Маршрут «'+v.name+'»','<p>'+forms[hero].name+' отправится на '+v.min+' мин. Пока он в пути, сбор капусты доступен, но для бодания нужен другой козёл.</p><div class="reward-summary">'+rewardHtml(reward)+'</div>',[['В путь',()=>{
- if(s.exp||hitLock)return;const start=Date.now();s.exp={i,start,end:start+duration(i),fast:false,reward,xp,gear,hero};save();close();render();message('Козёл отправился: '+v.name);
- }]])};r.append(d)})}Array.from(r.children).forEach((d,i)=>{d.querySelector('h3').textContent=routeData[i].min+' мин.';d.querySelector('button').disabled=!!s.exp;let loot=d.querySelector('.loot'),r=routeReward(i),sig=r.join('/');if(loot.dataset.reward!==sig){loot.dataset.reward=sig;loot.innerHTML=rewardHtml(r)}});renderExpDev();let c=$('current');if(!s.exp){c.innerHTML='<p>Выбери один из трёх маршрутов.</p>';return}let v=routeData[s.exp.i],remaining=s.exp.end-Date.now(),pct=100*Math.min(1,Math.max(0,(Date.now()-s.exp.start)/(s.exp.end-s.exp.start)));if(!c.querySelector('#expclock'))c.innerHTML='<p id="expname"></p><div class="snapshot" id="expreward"></div><div class="bar"><i id="expbar"></i><b id="expclock"></b></div><div class="exp-claim-actions"><button class="green" id="claim">Забрать награду</button><button type="button" class="reward-video" id="claim-video" aria-describedby="exp-ad-explain" hidden></button></div><p id="exp-ad-explain" hidden></p><p id="exp-ad-status" role="status" hidden></p>'; $('expname').textContent=v.name+' · '+forms[expHero()].name+' · '+(remaining<=0?'вернулся':'в пути')+((s.exp.fast??(s.exp.end-s.exp.start<60000))?' · тестовая':'');let rr=s.exp.reward||v.reward,rs=rr.join('/');if($('expreward').dataset.reward!==rs){$('expreward').dataset.reward=rs;$('expreward').innerHTML='Награда: '+rewardHtml(rr)}$('expbar').style.width=pct+'%';$('expclock').textContent=clock(remaining);const claim=$('claim'),video=$('claim-video'),explain=$('exp-ad-explain'),feedback=$('exp-ad-status');
- const offer=remaining<=0&&PikabuProgress.rewardSupported();
+ if(s.exp||hitLock)return;const start=Date.now();s.exp={i,start,end:start+duration(i),fast:false,reward,xp,gear,hero};save();close();render();$('current').parentElement.scrollIntoView({block:'nearest'});message('Козёл отправился: '+v.name);
+ }]])};r.append(d)})}Array.from(r.children).forEach((d,i)=>{d.querySelector('h3').textContent=routeData[i].min+' мин.';d.querySelector('button').disabled=!!s.exp;let loot=d.querySelector('.loot'),r=routeReward(i),sig=r.join('/');if(loot.dataset.reward!==sig){loot.dataset.reward=sig;loot.innerHTML=rewardHtml(r)}});renderExpDev();let c=$('current');if(!s.exp){c.innerHTML='<p>Выбери один из трёх маршрутов.</p>';return}let v=routeData[s.exp.i],remaining=s.exp.end-Date.now(),pct=100*Math.min(1,Math.max(0,1-remaining/(s.exp.fast?Math.max(1,s.exp.end-s.exp.start):duration(s.exp.i))));if(!c.querySelector('#expclock'))c.innerHTML='<p id="expname"></p><div class="snapshot" id="expreward"></div><div class="bar"><i id="expbar"></i><b id="expclock"></b></div><div class="exp-claim-actions"><button type="button" class="reward-video" id="speed-video" aria-describedby="exp-speed-explain" hidden>Смотреть видео: −5 мин.</button><button class="green" id="claim">Забрать награду</button><button type="button" class="reward-video" id="claim-video" aria-describedby="exp-ad-explain" hidden></button></div><p id="exp-speed-explain" hidden></p><p id="exp-ad-explain" hidden></p><p id="exp-ad-status" role="status" hidden></p>'; $('expname').textContent=v.name+' · '+forms[expHero()].name+' · '+(remaining<=0?'вернулся':'в пути')+((s.exp.fast??(s.exp.end-s.exp.start<60000))?' · тестовая':'');let rr=s.exp.reward||v.reward,rs=rr.join('/');if($('expreward').dataset.reward!==rs){$('expreward').dataset.reward=rs;$('expreward').innerHTML='Награда: '+rewardHtml(rr)}$('expbar').style.width=pct+'%';$('expclock').textContent=clock(remaining);const claim=$('claim'),video=$('claim-video'),explain=$('exp-ad-explain'),feedback=$('exp-ad-status');
+ const supported=PikabuProgress.rewardSupported(),offer=remaining<=0&&supported;
+ const speed=$('speed-video'),speedExplain=$('exp-speed-explain'),speedOffer=remaining>0&&supported;
+ claim.hidden=remaining>0;
  claim.disabled=remaining>0||adBusy;
+ speed.hidden=!speedOffer;speed.disabled=adBusy;
+ speedExplain.hidden=!speedOffer;
+ const needed=Math.ceil(remaining/expeditionSkipMs);
+ const remainingViews=needed===1?'1 просмотр':needed<5?needed+' просмотра':needed+' просмотров';
+ const speedCopy=needed===1?'Один ролик завершит маршрут. Можно просто дождаться.':'До возвращения: до '+remainingViews+'. Можно просто дождаться.';
+ if(speedOffer&&speedExplain.textContent!==speedCopy)speedExplain.textContent=speedCopy;
+ speed.onclick=async()=>{
+  const trip=s.exp;
+  if(!canPlay()||modalIsOpen()||!trip||Date.now()>=trip.end)return;
+  expeditionAdMessage='';
+  const outcome=await rewardVideo(()=>{
+   if(s.exp!==trip)return false;
+   trip.end=Math.max(trip.start+1,trip.end-expeditionSkipMs);
+   save();
+   expeditionAdMessage=Date.now()>=trip.end?'Козёл вернулся. Можно забрать награду.':'Путь сокращён на 5 минут.';
+   return true;
+  });
+  if(s.exp!==trip)return;
+  if(outcome!=='earned')expeditionAdMessage=adMessage(outcome)+(Date.now()>=trip.end?' Обычная награда доступна.':' Таймер продолжает идти.');
+  render();
+ };
  video.hidden=!offer;video.disabled=adBusy;
  explain.hidden=!offer;
  const claimLabel=offer?'Забрать без видео':'Забрать награду';
@@ -531,9 +560,47 @@ const advancedDefs=[
  {name:'Хранилище урожая',icon:'gift_clean',level:5,price:500,mult:2,desc:'На 2 часа больше хранения офлайн-дохода за ранг.'}
 ];
 const tapIncome=()=>Math.round((1+s.up[0])*(1+.2*s.advanced[0])*(100+talentPct('tap'))*(100+campPct('tap'))/100)/100,offlineHours=()=>2+2*s.advanced[3],advanceCost=i=>advancedDefs[i].price*advancedDefs[i].mult**s.advanced[i],canAdvance=i=>s.advanced[i]<5&&level()>=advancedDefs[i].level&&s.cab>=advanceCost(i);
-function buyAdvanced(i){if(!canPlay()||!canAdvance(i))return;s.cab-=advanceCost(i);s.advanced[i]++;save();render();fanfare();showFarm()}
-function showFarm(){modal('Развитие фермы','<p>Здесь постоянные бонусы фермы. Первые открываются на 5-м уровне.</p><div class="farmstats"><div>Капуста за тап<b>'+tapIncome().toLocaleString('ru-RU')+'</b></div><div>Доход / сек.<b>'+Number(passive().toFixed(2)).toLocaleString('ru-RU')+'</b></div><div>Хранение офлайн<b>'+offlineHours()+' ч</b></div><div>Доход вне игры<b>50%</b></div></div><p>Постоянные улучшения · 5 рангов. Пассивный опыт: 10% дохода, не более 1,5 опыта/сек.</p><div id="advancedlist"></div>');$('modal').classList.add('farm-modal');advancedDefs.forEach((d,i)=>{let n=s.advanced[i],c=advanceCost(i),el=document.createElement('div');el.className='devcard paper';el.innerHTML='<img src="assets/'+d.icon+'.webp" alt=""><div><h3>'+d.name+' · '+n+'/5</h3><small>'+d.desc+(level()<d.level?' Доступно с ур. '+d.level+'.':'')+'</small></div><button class="green" '+(!canAdvance(i)?'disabled':'')+'>'+(n===5?'Максимум':level()<d.level?'Ур. '+d.level:currencyValue('cab',c))+'</button>';el.querySelector('button').onclick=()=>buyAdvanced(i);$('advancedlist').append(el)});if(s.offlinePending>0){let b=document.createElement('button');b.className='green';b.textContent='Забрать накопленный урожай';b.onclick=showOffline;$('modal').insertBefore(b,$('modal').lastElementChild)}}
-$('farmopen').onclick=showFarm;
+function buyAdvanced(i){
+ if(!canPlay()||modalIsOpen()||!canAdvance(i))return;
+ s.cab-=advanceCost(i);s.advanced[i]++;save();render();fanfare();
+}
+function renderFarm(){
+ $('farm-tap').textContent=incomeText(tapIncome());
+ $('farm-income').textContent=incomeText(passive());
+ $('farm-offline').textContent=offlineHours()+' ч';
+ $('farm-harvest').hidden=!(s.offlinePending>0);
+ const list=$('advancedlist');
+ if(!list.children.length)advancedDefs.forEach((d,i)=>{
+  const el=document.createElement('div');el.className='devcard paper';
+  el.innerHTML='<img src="assets/'+d.icon+'.webp" alt=""><div><h3></h3><small></small></div><button type="button" class="green"></button>';
+  el.querySelector('button').onclick=()=>buyAdvanced(i);list.append(el);
+ });
+ advancedDefs.forEach((d,i)=>{
+  const n=s.advanced[i],l=level(),el=list.children[i],btn=el.querySelector('button');
+  const label=n===5?'Максимум':l<d.level?'Ур. '+d.level:currencyValue('cab',advanceCost(i));
+  el.querySelector('h3').textContent=d.name+' · '+n+'/5';
+  el.querySelector('small').textContent=d.desc+(l<d.level?' Доступно с ур. '+d.level+'.':'');
+  if(btn.dataset.label!==label){btn.innerHTML=label;btn.dataset.label=label;}
+  btn.disabled=!canAdvance(i);
+ });
+}
+const upgradeTabs=[$('basic-tab'),$('farmopen')];
+function chooseUpgradeTab(index){
+ upgradeTabs.forEach((tab,i)=>{
+  tab.setAttribute('aria-selected',String(index===i));tab.tabIndex=index===i?0:-1;
+  $(tab.getAttribute('aria-controls')).hidden=index!==i;
+ });
+ if(index===1)renderFarm();
+}
+upgradeTabs.forEach((tab,i)=>{
+ tab.onclick=()=>chooseUpgradeTab(i);
+ tab.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?1:1-i;
+  chooseUpgradeTab(next);upgradeTabs[next].focus();
+ };
+});
+$('farm-harvest').onclick=showOffline;
 // A camp is bought once, in order, and only the selected camp grants a bonus.
 function canOpenCamp(i){return Number.isInteger(i)&&i>0&&i<camps.length&&!s.camps.includes(i)&&s.camps.includes(i-1)&&level()>=camps[i].level&&s.coin>=camps[i].price}
 function chooseCamp(i){
